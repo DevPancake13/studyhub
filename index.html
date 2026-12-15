@@ -1,0 +1,4709 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Study Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lexend&family=Atkinson+Hyperlegible&family=Press+Start+2P&family=Fredoka&display=swap"
+    />
+    <link rel="preconnect" href="https://generativelanguage.googleapis.com" crossorigin />
+    <style>
+      :root {
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        --bg: #f6f5f1;
+        --card: #fff;
+        --tx: #1d1d1b;
+        --mut: #6b6a65;
+        --bd: #e2e0d8;
+        --ac: #4f46e5;
+        --acx: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #17171a;
+          --card: #222226;
+          --tx: #ececea;
+          --mut: #9a9994;
+          --bd: #37373c;
+          --ac: #8b85ff;
+          --acx: #14142a;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #17171a;
+        --card: #222226;
+        --tx: #ececea;
+        --mut: #9a9994;
+        --bd: #37373c;
+        --ac: #8b85ff;
+        --acx: #14142a;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font-family: var(--ff, system-ui, -apple-system, "Segoe UI", sans-serif);
+        font-size: var(--fs, 15px);
+        line-height: var(--lh, 1.45);
+        letter-spacing: var(--ls, 0);
+      }
+      main {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 14px 14px 80px;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 6px 0 10px;
+      }
+      h2 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+      }
+      nav button,
+      .btn {
+        border: 1px solid var(--bd);
+        background: var(--card);
+        color: var(--tx);
+        padding: 8px 13px;
+        border-radius: 10px;
+        cursor: pointer;
+        font: inherit;
+        white-space: nowrap;
+      }
+      nav button.on,
+      .btn.pri {
+        background: var(--ac);
+        color: var(--acx);
+        border-color: var(--ac);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+      }
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: var(--tx);
+        background: var(--bg);
+        border: 1px solid var(--bd);
+        border-radius: 8px;
+        padding: 8px;
+        max-width: 100%;
+      }
+      textarea {
+        width: 100%;
+        min-height: 90px;
+      }
+      input[type="color"] {
+        padding: 1px;
+        width: 38px;
+        height: 34px;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin: 6px 0;
+      }
+      .grow {
+        flex: 1;
+        min-width: 140px;
+      }
+      .task {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        border-left: 6px solid var(--c);
+        padding: 8px 10px;
+        margin: 6px 0;
+        background: var(--bg);
+        border-radius: 8px;
+      }
+      .task.done .t {
+        text-decoration: line-through;
+        opacity: 0.5;
+      }
+      .task .t {
+        flex: 1;
+      }
+      .chip {
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--c);
+        color: #fff;
+        text-shadow: 0 0 2px #0006;
+      }
+      .mut {
+        color: var(--mut);
+        font-size: 13px;
+      }
+      .soon {
+        color: #d97706;
+        font-weight: 600;
+      }
+      .over {
+        color: #dc2626;
+        font-weight: 600;
+      }
+      .bar {
+        height: 8px;
+        background: var(--bd);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--ac);
+      }
+      .big {
+        font-size: 64px;
+        font-weight: 700;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        margin: 10px 0;
+      }
+      .flip {
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 18px;
+        padding: 20px;
+        border: 2px solid var(--ac);
+        border-radius: 14px;
+        cursor: pointer;
+        margin: 10px 0;
+      }
+      .opt {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 5px 0;
+      }
+      .good {
+        background: #16a34a !important;
+        color: #fff !important;
+      }
+      .bad {
+        background: #dc2626 !important;
+        color: #fff !important;
+      }
+      pre {
+        white-space: pre-wrap;
+        font: inherit;
+        margin: 8px 0 0;
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: calc(10px + env(safe-area-inset-top, 0px));
+        z-index: 80;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        width: min(92vw, 420px);
+      }
+      #toast div {
+        background: #dc2626;
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 10px;
+        box-shadow: 0 4px 14px #0004;
+        cursor: pointer;
+      }
+      .hide {
+        display: none;
+      }
+      #rai {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 55;
+        max-height: 55vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--card);
+        color: var(--tx);
+        border-top: 2px solid var(--ac);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      #rai.hide {
+        display: none;
+      }
+      #rd.ai {
+        padding-bottom: 58vh;
+      }
+      @media (min-width: 900px) {
+        #rai {
+          left: auto;
+          top: 0;
+          width: 380px;
+          max-height: none;
+          border-top: 0;
+          border-left: 2px solid var(--ac);
+        }
+        #rd.ai {
+          padding-bottom: 60px;
+          padding-right: 400px;
+        }
+      }
+      .big {
+        font-size: clamp(44px, 12vmin, 88px);
+      }
+      .grid {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(auto-fill, minmax(min(150px, 42vw), 1fr));
+      }
+      .tile {
+        border: 2px solid var(--bd);
+        background: var(--card);
+        border-radius: 10px;
+        padding: 10px;
+        min-height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        font: inherit;
+        color: var(--tx);
+        word-break: break-word;
+      }
+      .tile.sel {
+        border-color: var(--ac);
+        outline: 2px solid var(--ac);
+      }
+      .tile.ok {
+        opacity: 0.3;
+        pointer-events: none;
+      }
+      .tile.no {
+        animation: sh 0.3s;
+      }
+      @keyframes sh {
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+      .breath {
+        width: min(60vmin, 260px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: var(--ac);
+        color: var(--acx);
+        margin: 14px auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        animation: br 16s infinite;
+      }
+      @keyframes br {
+        0% {
+          transform: scale(0.5);
+        }
+        25%,
+        50% {
+          transform: scale(1);
+        }
+        75%,
+        100% {
+          transform: scale(0.5);
+        }
+      }
+      @media (min-width: 900px) {
+        main {
+          max-width: 1100px;
+          display: grid;
+          grid-template-columns: 190px minmax(0, 1fr);
+          column-gap: 18px;
+          align-items: start;
+        }
+        main > h1 {
+          grid-column: 1/-1;
+        }
+        nav {
+          grid-column: 1;
+          grid-row: 2;
+          flex-direction: column;
+          position: sticky;
+          top: 12px;
+          overflow: visible;
+        }
+        nav button {
+          text-align: left;
+        }
+        main > section {
+          grid-column: 2;
+          grid-row: 2;
+        }
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 10px 10px 70px;
+        }
+        h1 {
+          font-size: 19px;
+        }
+      }
+      @media (orientation: landscape) and (max-height: 520px) {
+        main {
+          padding-top: 6px;
+        }
+        h1 {
+          font-size: 18px;
+          margin: 2px 0 6px;
+        }
+        .flip {
+          min-height: 90px;
+        }
+      }
+      body.th-pixel .card,
+      body.th-pixel .btn {
+        border: 3px solid var(--tx);
+        box-shadow: 4px 4px 0 #000;
+      }
+      body.th-pixel * {
+        border-radius: 0 !important;
+      }
+      body.th-pixel .btn:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0 #000;
+      }
+      body.th-cartoon .card,
+      body.th-cartoon .btn {
+        border: 3px solid #2d2d2d;
+        border-radius: 16px;
+        box-shadow: 4px 4px 0 #2d2d2d;
+      }
+      body.th-cartoon .btn:hover {
+        transform: translateY(-2px) rotate(-1deg);
+      }
+      body.th-cartoon input,
+      body.th-cartoon select,
+      body.th-cartoon textarea {
+        border: 2px solid #2d2d2d;
+        border-radius: 12px;
+      }
+      body.th-neon .card,
+      body.th-neon .btn {
+        border-color: var(--ac);
+        box-shadow: 0 0 12px var(--ac);
+      }
+      body.th-terminal * {
+        border-radius: 0 !important;
+      }
+      body.th-pastel .card,
+      body.th-pastel .btn {
+        border-radius: 18px;
+      }
+      body.rm * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+      #rd {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: var(--bg);
+        color: var(--tx);
+        overflow: auto;
+        padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 60px;
+      }
+      .rwrap {
+        max-width: max(var(--w, 70ch), 320px);
+        margin: 0 auto;
+      }
+      .rbar {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .rart p,
+      .rart li {
+        margin: 0.7em 0;
+      }
+      #ruler {
+        position: fixed;
+        left: 0;
+        right: 0;
+        height: 56px;
+        z-index: 54;
+        pointer-events: none;
+        box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.4);
+        border-top: 2px solid var(--ac);
+        border-bottom: 2px solid var(--ac);
+      }
+      .md h3,
+      .md h4,
+      .md h5 {
+        margin: 12px 0 4px;
+      }
+      .md h3 {
+        font-size: 20px;
+      }
+      .md h4 {
+        font-size: 17px;
+      }
+      .md h5 {
+        font-size: 15px;
+      }
+      .md p {
+        margin: 6px 0;
+      }
+      .md ul {
+        margin: 6px 0;
+        padding-left: 22px;
+      }
+      .md code {
+        background: var(--bg);
+        padding: 1px 5px;
+        border-radius: 5px;
+      }
+      .flip p {
+        margin: 4px 0;
+      }
+      .clog {
+        max-height: 52vh;
+        overflow: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 8px 0;
+        padding: 2px;
+      }
+      .msg {
+        max-width: 88%;
+        padding: 9px 12px;
+        border-radius: 14px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .msg.u {
+        align-self: flex-end;
+        background: var(--ac);
+        color: var(--acx);
+        border-bottom-right-radius: 4px;
+      }
+      .msg.a {
+        align-self: flex-start;
+        background: var(--bg);
+        border: 1px solid var(--bd);
+        border-bottom-left-radius: 4px;
+      }
+      .msg p {
+        margin: 4px 0;
+      }
+      .msg .ts {
+        font-size: 11px;
+        opacity: 0.6;
+        margin-top: 3px;
+      }
+      .typing span {
+        display: inline-block;
+        width: 7px;
+        height: 7px;
+        margin: 0 2px;
+        border-radius: 50%;
+        background: var(--mut);
+        animation: tp 1s infinite;
+      }
+      .typing span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .typing span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+      @keyframes tp {
+        50% {
+          opacity: 0.25;
+          transform: translateY(-3px);
+        }
+      }
+      .nbgrid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+        align-items: start;
+      }
+      @media (max-width: 900px) {
+        .nbgrid {
+          grid-template-columns: 1fr;
+        }
+      }
+      #xpb {
+        font-size: 13px;
+        font-weight: 600;
+        margin-left: 10px;
+        padding: 3px 10px;
+        border-radius: 99px;
+        background: var(--card);
+        border: 1px solid var(--bd);
+        vertical-align: middle;
+        white-space: nowrap;
+      }
+      .xpt {
+        position: fixed;
+        top: calc(64px + env(safe-area-inset-top, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 90;
+        background: #16a34a;
+        color: #fff;
+        padding: 9px 16px;
+        border-radius: 99px;
+        font-weight: 700;
+        box-shadow: 0 4px 14px #0005;
+        animation: xpf 2.8s ease forwards;
+        pointer-events: none;
+      }
+      @keyframes xpf {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 10px) scale(0.9);
+        }
+        12% {
+          opacity: 1;
+          transform: translate(-50%, 0) scale(1.05);
+        }
+        85% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -14px);
+        }
+      }
+      .fb {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 10px;
+        font-weight: 700;
+        margin: 6px 0;
+      }
+      .fb.ok {
+        background: #16a34a;
+        color: #fff;
+      }
+      .fb.no {
+        background: #dc2626;
+        color: #fff;
+      }
+      .tile.ok {
+        opacity: 0.8;
+        background: #16a34a33;
+        border-color: #16a34a;
+      }
+      .tile.bad {
+        background: #dc262633;
+        border-color: #dc2626;
+      }
+      .goodin {
+        border-color: #16a34a !important;
+        outline: 2px solid #16a34a;
+      }
+      .badin {
+        border-color: #dc2626 !important;
+        outline: 2px solid #dc2626;
+        animation: sh 0.3s;
+      }
+      #tut {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        padding: 12px calc(12px + env(safe-area-inset-right, 0px))
+          calc(12px + env(safe-area-inset-bottom, 0px)) 12px;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+      #tut.hide {
+        display: none;
+      }
+      .tutbox {
+        pointer-events: auto;
+        max-width: 600px;
+        width: 100%;
+        background: var(--card);
+        color: var(--tx);
+        border: 2px solid var(--ac);
+        border-radius: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 8px 30px #0006;
+        max-height: 60vh;
+        overflow: auto;
+      }
+      .tutbox h2 {
+        margin: 2px 0 4px;
+      }
+      .tutbox ul {
+        margin: 6px 0 10px;
+        padding-left: 20px;
+      }
+      .tutbox li {
+        margin: 6px 0;
+      }
+      .xpt.ach {
+        background: #b45309;
+        top: calc(112px + env(safe-area-inset-top, 0px));
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toast"></div>
+    <main>
+      <h1>
+        📚 Study Hub<span id="xpb"></span>
+        <button
+          id="hlp"
+          class="btn"
+          style="padding: 2px 10px; margin-left: 6px; vertical-align: middle"
+          aria-label="Open the walkthrough"
+          title="Walkthrough"
+        >
+          ?
+        </button>
+      </h1>
+      <nav id="nav"></nav>
+      <section id="v-todo"></section>
+      <section id="v-classes" class="hide"></section>
+      <section id="v-timer" class="hide"></section>
+      <section id="v-ai" class="hide"></section>
+      <section id="v-cards" class="hide"></section>
+      <section id="v-focus" class="hide"></section>
+      <section id="v-settings" class="hide"></section>
+      <section id="v-games" class="hide"></section>
+      <section id="v-notes" class="hide"></section>
+      <section id="v-ach" class="hide"></section>
+      <section id="v-set" class="hide"></section>
+    </main>
+    <div id="rd" class="hide"></div>
+    <div id="rai" class="hide"></div>
+    <div id="tut" class="hide"></div>
+    <div id="ruler" class="hide"></div>
+    <script>
+      /*
+        STUDY HUB: a quick map of this file
+        ------------------------------------------------------------
+        THINGS YOU MAY WANT TO CHANGE
+          WORKER_URL   Your Cloudflare Worker address (search for "const WORKER_URL").
+                       With it set, nobody needs their own AI key.
+          BROKERS      The free public relays used for online games.
+          THEMES, TINTS, PRE   Colors, themes and accessibility profiles.
+          FACTS        The "fact of the day" list.
+          ACH          The achievements list.
+          TUT          The walkthrough steps.
+
+        FILE LAYOUT (search for these banner comments)
+          1. HTML       <style> (CSS), then the page shell with one <section> per tab
+          2. JS CORE    state (S), save(), tabs, alarms and sound
+          3. TABS       To-Do, Classes, Timer, AI Tutor, Cards, Focus + Reader,
+                        Settings, Games, Notebook, Awards
+          4. AI         ask() talks to Gemini (directly or through the Worker);
+                        getSample().json() asks for structured data
+          5. EXTRAS     XP, online multiplayer, achievements, walkthrough
+
+        All data is saved in this browser only (localStorage, key "studyhub").
+      */
+      const $ = (s) => document.querySelector(s);
+      const TABS = [
+        ["todo", "✅ To-Do"],
+        ["classes", "🗓 Classes"],
+        ["timer", "⏱ Timer"],
+        ["ai", "🤖 AI Tutor"],
+        ["notes", "📓 Notebook"],
+        ["cards", "🗂 Cards"],
+        ["focus", "🧠 Focus"],
+        ["games", "🎮 Games"],
+        ["ach", "🏆 Awards"],
+        ["set", "🔔 Alerts"],
+        ["settings", "⚙ Settings"],
+      ];
+      let S = {
+        classes: [],
+        tasks: [],
+        lead: 60,
+        sound: true,
+        notif: true,
+        show: "all",
+        sets: [],
+        articles: [],
+        notebooks: [],
+        chat: [],
+        xp: 0,
+        best: {},
+        gset: "",
+        theme: "regular",
+        mode: "auto",
+        accent: "",
+        acc: {
+          font: "def",
+          fs: 15,
+          lh: 1.45,
+          ls: 0,
+          w: 70,
+          tint: "none",
+          rm: false,
+          ruler: false,
+          one: false,
+          step: false,
+        },
+      };
+      try {
+        Object.assign(S, JSON.parse(localStorage.getItem("studyhub") || "{}"));
+      } catch (e) {}
+      const persist = () => {
+        try {
+          localStorage.setItem("studyhub", JSON.stringify(S));
+        } catch (e) {}
+      };
+      const save = () => {
+        persist();
+        if (typeof checkAch === "function") checkAch();
+      };
+      const uid = () => Math.random().toString(36).slice(2, 9);
+      const WEEK = 7 * 864e5;
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"]/g,
+          (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+        );
+      const PAL = ["#4f46e5", "#db2777", "#059669", "#d97706", "#0891b2", "#7c3aed", "#dc2626"];
+      const cls = (id) =>
+        S.classes.find((c) => c.id === id) || { name: "General", color: "#6b7280" };
+      let tab = "todo";
+      $("#nav").innerHTML = TABS.map((t) => `<button data-t="${t[0]}">${t[1]}</button>`).join("");
+      $("#nav").onclick = (e) => {
+        const t = e.target.dataset.t;
+        if (t) {
+          tab = t;
+          show();
+        }
+      };
+      function show() {
+        if (typeof gStop === "function" && tab !== "games") gStop();
+        TABS.forEach((t) => {
+          $("#v-" + t[0]).classList.toggle("hide", t[0] !== tab);
+        });
+        document
+          .querySelectorAll("#nav button")
+          .forEach((b) => b.classList.toggle("on", b.dataset.t === tab));
+        ({
+          todo: rTodo,
+          classes: rClasses,
+          set: rSet,
+          cards: rCards,
+          focus: rFocus,
+          settings: rSettings,
+          games: rGames,
+          ai: renderChat,
+          notes: rNotes,
+          ach: rAch,
+        })[tab]?.();
+      }
+      const fmt = (d) =>
+        d
+          ? new Date(d).toLocaleString([], {
+              weekday: "short",
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            })
+          : "No due date";
+      /* ============================================================
+         AUDIO + ALERTS
+         ============================================================ */
+      let AC;
+      function beep(n = 3) {
+        if (!S.sound) return;
+        try {
+          AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+          for (let i = 0; i < n; i++) {
+            const o = AC.createOscillator(),
+              g = AC.createGain();
+            o.frequency.value = 880;
+            o.connect(g);
+            g.connect(AC.destination);
+            const t = AC.currentTime + i * 0.4;
+            g.gain.setValueAtTime(0.25, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+            o.start(t);
+            o.stop(t + 0.32);
+          }
+        } catch (e) {}
+      }
+      function alertUser(title, body) {
+        beep();
+        const d = document.createElement("div");
+        d.textContent = "⏰ " + title + " — " + body;
+        d.onclick = () => d.remove();
+        $("#toast").append(d);
+        setTimeout(() => d.remove(), 30000);
+        try {
+          if (S.notif && "Notification" in window && Notification.permission === "granted")
+            new Notification("⏰ " + title, { body });
+        } catch (e) {}
+      }
+      function release() {
+        let c = false;
+        S.tasks.forEach((t) => {
+          if (t.hold === "future" && t.due && new Date(t.due) - Date.now() <= WEEK) {
+            t.hold = "";
+            c = true;
+          }
+        });
+        if (c) save();
+        return c;
+      }
+      function check() {
+        const now = Date.now();
+        let ch = false;
+        if (release()) ch = true;
+        S.tasks.forEach((t) => {
+          if (t.hold || t.done || !t.due) return;
+          const ms = new Date(t.due) - now;
+          if (ms <= 0 && !t.a2) {
+            t.a2 = t.a1 = 1;
+            ch = true;
+            alertUser(t.title, "is overdue (" + cls(t.classId).name + ")");
+          } else if (ms > 0 && ms <= S.lead * 60000 && !t.a1) {
+            t.a1 = 1;
+            ch = true;
+            alertUser(
+              t.title,
+              "due in " +
+                Math.max(1, Math.round(ms / 60000)) +
+                " min (" +
+                cls(t.classId).name +
+                ")",
+            );
+          }
+        });
+        if (ch) {
+          save();
+          if (tab === "todo") rTodo();
+        }
+      }
+      setInterval(check, 20000);
+      /* ============================================================
+         TO-DO
+         ============================================================ */
+      function rTodo() {
+        release();
+        const V = S.tasks.filter((t) => !t.hold),
+          H = S.tasks.filter((t) => t.hold).sort((a, b) => new Date(a.due) - new Date(b.due)),
+          open = V.filter((t) => !t.done).length,
+          tot = V.length,
+          pct = tot ? Math.round(((tot - open) / tot) * 100) : 0;
+        let list = V.filter((t) => S.show === "all" || t.classId === S.show).sort(
+          (a, b) =>
+            a.done - b.done || (a.due ? new Date(a.due) : 9e15) - (b.due ? new Date(b.due) : 9e15),
+        );
+        const now = Date.now();
+        $("#v-todo").innerHTML =
+          `<div class="card"><div class="row"><b>${open} open</b><span class="mut">· ${pct}% complete</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+ <div class="card"><h2>Add assignment</h2><div class="row"><input id="nt" class="grow" placeholder="Assignment"><select id="nc">${S.classes.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("")}<option value="">General</option></select><input id="nd" type="datetime-local"><button class="btn pri" id="na">Add</button></div></div>
+ <div class="card"><div class="row"><h2 style="margin:0">All homework, combined</h2><select id="nf" style="margin-left:auto"><option value="all">All classes</option>${S.classes.map((c) => `<option value="${c.id}" ${S.show === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>
+ ${
+   (S.acc && S.acc.one ? list.filter((t) => !t.done).slice(0, 1) : list)
+     .map((t) => {
+       const c = cls(t.classId),
+         ms = t.due ? new Date(t.due) - now : null,
+         st = t.done
+           ? ""
+           : ms !== null && ms < 0
+             ? "over"
+             : ms !== null && ms < S.lead * 60000
+               ? "soon"
+               : "";
+       return `<div class="task ${t.done ? "done" : ""}" style="--c:${c.color}"><input type="checkbox" data-d="${t.id}" ${t.done ? "checked" : ""}><div class="t">${esc(t.title)}<div class="mut ${st}">${fmt(t.due)}${st === "over" ? " · overdue" : ""}</div></div><span class="chip" style="--c:${c.color}">${esc(c.name)}</span><button class="btn" data-x="${t.id}" aria-label="Delete">✕</button></div>`;
+     })
+     .join("") ||
+   '<p class="mut">Nothing here yet. Add a task, or import from a class agenda in Classes.</p>'
+ }</div>
+ ${
+   H.length
+     ? `<details class="card"><summary><b>Stored away (${H.length})</b> <span class="mut">· far-future items appear 7 days before they are due</span></summary>${H.map(
+         (t) => {
+           const c = cls(t.classId);
+           return `<div class="task" style="--c:${c.color}"><div class="t">${esc(t.title)}<div class="mut">${fmt(t.due)} · ${t.hold === "past" ? "already overdue when imported" : "shows " + new Date(new Date(t.due) - WEEK).toLocaleDateString([], { month: "short", day: "numeric" })}</div></div><span class="chip" style="--c:${c.color}">${esc(c.name)}</span><button class="btn" data-show="${t.id}">Show now</button><button class="btn" data-x="${t.id}" aria-label="Delete">✕</button></div>`;
+         },
+       ).join("")}</details>`
+     : ""
+ }`;
+        $("#na").onclick = () => {
+          const t = $("#nt").value.trim();
+          if (!t) return;
+          S.tasks.push({
+            id: uid(),
+            title: t,
+            classId: $("#nc").value,
+            due: $("#nd").value,
+            done: false,
+          });
+          save();
+          rTodo();
+        };
+        $("#nf").onchange = (e) => {
+          S.show = e.target.value;
+          rTodo();
+        };
+        $("#v-todo").onclick = (e) => {
+          const d = e.target.dataset;
+          if (d.x) {
+            S.tasks = S.tasks.filter((t) => t.id !== d.x);
+            save();
+            rTodo();
+          }
+          if (d.show) {
+            S.tasks.find((t) => t.id === d.show).hold = "";
+            save();
+            rTodo();
+          }
+        };
+        $("#v-todo").onchange = (e) => {
+          const id = e.target.dataset.d;
+          if (id) {
+            {
+              const t = S.tasks.find((t) => t.id === id);
+              if (e.target.checked && !t.done) addXP(5, "Task done");
+              stat("tasks");
+              t.done = e.target.checked;
+              save();
+              rTodo();
+            }
+          }
+        };
+      }
+      /* ============================================================
+         CLASSES
+         ============================================================ */
+      // To use a shared server, put your Cloudflare Worker address between the quotes, e.g. "https://study-hub.yourname.workers.dev"
+      const WORKER_URL = "https://studyhubaicomp.wherr32.workers.dev";
+      try {
+        if (WORKER_URL) {
+          const l = document.createElement("link");
+          l.rel = "preconnect";
+          l.href = WORKER_URL;
+          l.crossOrigin = "";
+          document.head.append(l);
+          fetch(WORKER_URL, { mode: "no-cors" }).catch(() => {});
+        }
+      } catch (e) {}
+      let MEMKEY = "";
+      function getKey(force) {
+        let k = "";
+        try {
+          k = localStorage.getItem("gemini_key") || "";
+        } catch (e) {}
+        k = k || MEMKEY;
+        if (!force && k) return Promise.resolve(k);
+        if (!force && WORKER_URL) return Promise.resolve("");
+        return new Promise((res) => {
+          const o = document.createElement("div");
+          o.style.cssText =
+            "position:fixed;inset:0;background:#0007;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px";
+          o.innerHTML =
+            '<div class="card" style="max-width:420px;width:100%;margin:0"><h2>Gemini API key</h2><p class="mut">Paste your key from aistudio.google.com. It is saved only in this browser.' +
+            (WORKER_URL ? " Cancel to keep using the shared server." : "") +
+            '</p><input id="kk" type="text" autocomplete="off" style="width:100%" placeholder="Paste key here"><div class="row"><button class="btn pri" id="ks">Save</button><button class="btn" id="kc">Cancel</button></div></div>';
+          document.body.append(o);
+          const i = o.querySelector("#kk");
+          setTimeout(() => i.focus(), 50);
+          const done = (v) => {
+            o.remove();
+            res(v);
+          };
+          o.querySelector("#ks").onclick = () => {
+            const v = i.value.trim();
+            if (v) {
+              MEMKEY = v;
+              try {
+                localStorage.setItem("gemini_key", v);
+              } catch (e) {}
+            }
+            done(v || null);
+          };
+          o.querySelector("#kc").onclick = () => done(null);
+          i.onkeydown = (e) => {
+            if (e.key === "Enter") o.querySelector("#ks").click();
+          };
+        });
+      }
+      const clearKey = () => {
+        MEMKEY = "";
+        try {
+          localStorage.removeItem("gemini_key");
+        } catch (e) {}
+      };
+      const MODELS = [
+          "gemini-2.5-flash",
+          "gemini-2.5-flash-lite",
+          "gemini-flash-latest",
+          "gemini-flash-lite-latest",
+        ],
+        FAST = [
+          "gemini-2.5-flash-lite",
+          "gemini-2.5-flash",
+          "gemini-flash-lite-latest",
+          "gemini-flash-latest",
+        ];
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms)),
+        CACHE = new Map();
+      async function ask(input, onText, fast, maxTok, json) {
+        const key = await getKey(),
+          viaW = !key && !!WORKER_URL;
+        if (!key && !viaW) throw new Error("No API key entered.");
+        const ck = (json ? "j:" : "") + (fast ? "f:" : "") + input;
+        if (!onText && CACHE.has(ck)) return CACHE.get(ck);
+        let last;
+        for (let round = 0; round < 3; round++) {
+          for (const m of fast ? FAST : MODELS) {
+            const body = { contents: [{ parts: [{ text: input }] }] },
+              gc = {};
+            if (/^gemini-2\.5-flash(-lite)?$/.test(m)) gc.thinkingConfig = { thinkingBudget: 0 };
+            if (maxTok || fast) gc.maxOutputTokens = maxTok || 2048;
+            if (json) gc.responseMimeType = "application/json";
+            if (Object.keys(gc).length) body.generationConfig = gc;
+            const ac = new AbortController(),
+              to = setTimeout(() => ac.abort(), onText ? 10000 : json ? 45000 : 30000);
+            const r = await fetch(
+              (viaW
+                ? WORKER_URL.replace(/\/$/, "") + "/gemini/"
+                : "https://generativelanguage.googleapis.com/v1beta/models/") +
+                m +
+                (onText ? ":streamGenerateContent?alt=sse" : ":generateContent") +
+                (viaW ? "" : (onText ? "&" : "?") + "key=" + encodeURIComponent(key)),
+              {
+                method: "POST",
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(body),
+                signal: ac.signal,
+              },
+            ).catch((e) => {
+              clearTimeout(to);
+              if (e && e.name === "AbortError") return null;
+              throw new Error(
+                "Could not reach Google (" +
+                  location.protocol +
+                  " page, browser said: " +
+                  ((e && e.message) || e) +
+                  "). See the troubleshooting steps.",
+              );
+            });
+            clearTimeout(to);
+            if (!r) {
+              last = new Error("That model was too slow.");
+              continue;
+            }
+            if (r.ok) {
+              let t = "";
+              if (onText) {
+                const rd = r.body.getReader(),
+                  dec = new TextDecoder();
+                let buf = "";
+                for (;;) {
+                  const x = await rd.read();
+                  if (x.done) break;
+                  buf += dec.decode(x.value, { stream: true });
+                  let i;
+                  while ((i = buf.indexOf("\n")) >= 0) {
+                    const ln = buf.slice(0, i).trim();
+                    buf = buf.slice(i + 1);
+                    if (ln.indexOf("data:") === 0) {
+                      try {
+                        const j = JSON.parse(ln.slice(5));
+                        const ps =
+                          (j.candidates &&
+                            j.candidates[0] &&
+                            j.candidates[0].content &&
+                            j.candidates[0].content.parts) ||
+                          [];
+                        const add = ps.map((p) => p.text || "").join("");
+                        if (add) {
+                          t += add;
+                          onText(t);
+                        }
+                      } catch (e) {}
+                    }
+                  }
+                }
+              } else {
+                const d = await r.json();
+                t = (
+                  (d.candidates &&
+                    d.candidates[0] &&
+                    d.candidates[0].content &&
+                    d.candidates[0].content.parts) ||
+                  []
+                )
+                  .map((p) => p.text || "")
+                  .join("");
+              }
+              if (!t)
+                throw new Error(
+                  "Gemini returned no text (it may have blocked the request). Try rewording.",
+                );
+              if (!onText) {
+                CACHE.set(ck, t);
+                if (CACHE.size > 30) CACHE.delete(CACHE.keys().next().value);
+              }
+              return t;
+            }
+            let d = await r.json().catch(() => ({}));
+            if (Array.isArray(d)) d = d[0] || {};
+            const msg = (d.error && d.error.message) || "HTTP " + r.status;
+            if ((r.status === 400 && /API key/i.test(msg)) || r.status === 403) {
+              if (!viaW) clearKey();
+              throw new Error(
+                msg +
+                  (viaW
+                    ? " The shared key may be invalid or out of quota."
+                    : " Your saved key was cleared. Paste it again."),
+              );
+            }
+            if (r.status === 404 || r.status === 429 || r.status >= 500) {
+              last = new Error(msg);
+              continue;
+            }
+            throw new Error(msg);
+          }
+          await wait(1200 * (round + 1));
+        }
+        throw new Error(
+          "Google's free models are busy right now. Wait a minute and try again. (" +
+            ((last && last.message) || "") +
+            ")",
+        );
+      }
+      async function getSample() {
+        const sm = async (input, opts) => {
+          const t = await ask(
+            input,
+            opts && opts.onText ? (x) => opts.onText({ text: x }) : null,
+            opts && opts.fast,
+          );
+          return { text: t };
+        };
+        sm.json = async (input) => {
+          const t = await ask(input, null, false, 0, true);
+          let r = parseJ(t);
+          if (!Array.isArray(r) && r && typeof r === "object") {
+            const v = Object.values(r).find(Array.isArray);
+            if (v) return v;
+          }
+          return r;
+        };
+        return sm;
+      }
+      function parseJ(t) {
+        t = String(t)
+          .replace(/```(?:json)?/gi, "")
+          .trim();
+        try {
+          return JSON.parse(t);
+        } catch (e) {}
+        const a = t.search(/[\[{]/);
+        if (a < 0) throw new Error("The AI reply was not in the expected format. Try again.");
+        const open = t[a],
+          close = open === "[" ? "]" : "}";
+        let d = 0,
+          q = false,
+          es = false;
+        for (let i = a; i < t.length; i++) {
+          const ch = t[i];
+          if (q) {
+            if (es) es = false;
+            else if (ch === "\\") es = true;
+            else if (ch === '"') q = false;
+            continue;
+          }
+          if (ch === '"') q = true;
+          else if (ch === open) d++;
+          else if (ch === close) {
+            d--;
+            if (d === 0) return JSON.parse(t.slice(a, i + 1));
+          }
+        }
+        throw new Error("The AI reply was not in the expected format. Try again.");
+      }
+      function rClasses() {
+        $("#v-classes").innerHTML =
+          `<div class="card"><h2>Add a class</h2><div class="row"><input id="cn" class="grow" placeholder="Class name (e.g. Biology 101)"><input id="cc" type="color" value="${PAL[S.classes.length % 7]}"><button class="btn pri" id="ca">Add</button></div><div class="row"><button class="btn" id="sa">Sync all agenda links</button><span class="mut" id="sas"></span></div></div>
+ ${
+   S.classes
+     .map(
+       (
+         c,
+       ) => `<div class="card" style="border-left:6px solid ${c.color}"><div class="row"><input data-n="${c.id}" class="grow" value="${esc(c.name)}"><input type="color" data-k="${c.id}" value="${c.color}"><button class="btn" data-rm="${c.id}">Delete</button></div>
+ <div class="row"><input data-l="${c.id}" class="grow" placeholder="Agenda link (saved for quick access)" value="${esc(c.link || "")}">${c.link ? `<a class="btn" href="${esc(c.link)}" target="_blank" rel="noopener">Open</a>` : ""}</div>
+ <p class="mut">Paste the agenda link above and click Extract. Public Google Docs, Slides and Sheets links work too. If the page needs a login, copy its text and paste it below instead.</p>
+ <textarea data-p="${c.id}" placeholder="Optional: paste the agenda text here instead of using the link"></textarea><div class="row"><button class="btn pri" data-imp="${c.id}">Extract homework → To-Do</button><span class="mut" id="st-${c.id}"></span></div><div id="im-${c.id}"></div></div>`,
+     )
+     .join("") || '<p class="mut">Add your first class to begin.</p>'
+ }`;
+        $("#ca").onclick = () => {
+          const n = $("#cn").value.trim();
+          if (n) {
+            S.classes.push({ id: uid(), name: n, color: $("#cc").value });
+            save();
+            rClasses();
+          }
+        };
+      }
+      $("#v-classes").addEventListener("change", (e) => {
+        const d = e.target.dataset,
+          c = S.classes.find((c) => c.id === (d.n || d.k || d.l));
+        if (!c) return;
+        if (d.n) c.name = e.target.value;
+        if (d.k) c.color = e.target.value;
+        if (d.l) c.link = e.target.value.trim();
+        save();
+        if (d.k) rClasses();
+      });
+      function fixYear(due) {
+        if (!due) return due;
+        if (/^\d{4}-\d\d-\d\d$/.test(due)) due += "T23:59";
+        const m = due.match(/^(\d{4})-(\d\d-\d\dT\d\d:\d\d)/);
+        if (!m) return due;
+        const Y = new Date().getFullYear(),
+          y = +m[1];
+        if (y === Y || y === Y + 1) return due;
+        let best = null,
+          bd = Infinity;
+        for (const yy of [Y - 1, Y, Y + 1]) {
+          const c = yy + "-" + m[2],
+            dist = Math.abs(new Date(c) - Date.now());
+          if (!isNaN(dist) && dist < bd) {
+            bd = dist;
+            best = c;
+          }
+        }
+        return best || due;
+      }
+      const holdFor = (due) => {
+        if (!due) return "";
+        const ms = new Date(due) - Date.now();
+        return ms < 0 ? "past" : ms > WEEK ? "future" : "";
+      };
+      async function importAgenda(id, pasted) {
+        const c = S.classes.find((c) => c.id === id);
+        let txt = pasted;
+        if (!txt && c.link) txt = await fetchPage(c.link, true);
+        if (!txt) throw new Error("Add an agenda link or paste the text first.");
+        if (!pasted && txt.length < 1500 && /(sign|log)[ -]?in|password|authenticat/i.test(txt))
+          throw new Error(
+            "That page looks like a login screen, so I could not read the agenda. Open it, copy the text, and paste it into the box instead.",
+          );
+        const sm = await getSample();
+        if (!sm) throw new Error("AI unavailable here.");
+        const now = new Date();
+        const r = await sm.json(
+          `Today is ${now.toDateString()} (${now.toLocaleDateString("en-CA")}). The current year is ${now.getFullYear()}. Below is a class agenda or syllabus page. Extract every item a student must DO or hand in: homework, readings, assignments, projects, quizzes, tests, exams, labs and anything marked due. Skip lecture topics, class notes and announcements. Return ONLY a JSON array of objects {"title":string,"due":"YYYY-MM-DDTHH:mm" or null,"type":string}. Understand dates written any way (9/14, Sept 14, Mon 9/14, "Week of Oct 3", "due Friday"). Use the current year (or next year only if the date would otherwise be several months in the past) unless the agenda clearly states another year, and never default to an earlier year. If only a day is given use 23:59. If there is no date use null. Keep each title short and specific.\n\nAGENDA:\n${txt.slice(0, 24000)}`,
+        );
+        const arr = Array.isArray(r) ? r : [];
+        let n = 0,
+          h = 0,
+          dup = 0;
+        const found = [];
+        arr.forEach((a) => {
+          if (!a || !a.title) return;
+          const title = String(a.title).trim().slice(0, 140),
+            due = fixYear(String(a.due || ""));
+          if (S.tasks.some((t) => t.classId === c.id && t.title === title && t.due === due)) {
+            dup++;
+            found.push({ title, due, state: "dup" });
+            return;
+          }
+          const hold = holdFor(due);
+          S.tasks.push({ id: uid(), title, classId: c.id, due, done: false, hold });
+          if (hold) h++;
+          else n++;
+          found.push({ title, due, state: hold || "new" });
+        });
+        if (n + h > 0) stat("imports");
+        save();
+        return {
+          n,
+          h,
+          dup,
+          found,
+          total: found.length,
+          preview: txt.slice(0, 300).replace(/\s+/g, " "),
+        };
+      }
+      const impMsg = (x) =>
+        !x.total
+          ? "I could not find any assignments in that text. Check that it is the right page (see below)."
+          : x.n + x.h === 0
+            ? `Found ${x.total} item${x.total > 1 ? "s" : ""}, but all were already on your list.`
+            : `Found ${x.total}: ${x.n} added to your list${x.h ? `, ${x.h} stored away (overdue or more than a week out)` : ""}${x.dup ? `, ${x.dup} already added` : ""}.`;
+      function showImp(id, x) {
+        const el = $("#im-" + id);
+        if (!el) return;
+        const lab = {
+          new: "✅ On your list",
+          past: "⏱ Overdue (stored)",
+          future: "🗄 Due later (stored)",
+          dup: "↺ Already added",
+        };
+        el.innerHTML = x.total
+          ? `<details open><summary class="mut">See what was found</summary>${x.found.map((f) => `<div class="mut" style="margin:3px 0">${lab[f.state] || ""} · <b>${esc(f.title)}</b> · ${f.due ? fmt(f.due) : "no date"}</div>`).join("")}${x.found.some((f) => f.state === "past" || f.state === "future") ? `<div class="row"><button class="btn" data-showall="${id}">Add the stored ones to my list now</button></div>` : ""}</details>`
+          : `<p class="mut">What I read: “${esc(x.preview)}…”</p>`;
+      }
+      $("#v-classes").addEventListener("click", (e) => {
+        const id = e.target.dataset.showall;
+        if (!id) return;
+        S.tasks.forEach((t) => {
+          if (t.classId === id && t.hold) t.hold = "";
+        });
+        save();
+        e.target.textContent = "Added ✓";
+      });
+      $("#v-classes").addEventListener("click", async (e) => {
+        const d = e.target.dataset;
+        if (d.rm) {
+          S.classes = S.classes.filter((c) => c.id !== d.rm);
+          S.tasks.forEach((t) => {
+            if (t.classId === d.rm) t.classId = "";
+          });
+          save();
+          rClasses();
+        }
+        if (d.imp) {
+          const st = $("#st-" + d.imp),
+            lk = document.querySelector(`[data-l="${d.imp}"]`),
+            c = S.classes.find((c) => c.id === d.imp),
+            pt = document.querySelector(`[data-p="${d.imp}"]`).value.trim();
+          if (lk) {
+            c.link = lk.value.trim();
+            save();
+          }
+          st.textContent = c.link && !pt ? "Loading agenda link…" : "Reading agenda…";
+          try {
+            const x = await importAgenda(d.imp, pt);
+            st.textContent = impMsg(x);
+            showImp(d.imp, x);
+          } catch (err) {
+            st.textContent = "Error: " + ((err && err.message) || err);
+            const im = $("#im-" + d.imp);
+            if (im) im.innerHTML = "";
+          }
+        }
+        if (e.target.id === "sa") {
+          const o = $("#sas"),
+            L = S.classes.filter((c) => c.link);
+          if (!L.length) {
+            o.textContent = "Add a link to at least one class first.";
+            return;
+          }
+          let n = 0,
+            h = 0;
+          const bad = [];
+          for (const c of L) {
+            o.textContent = "Reading " + c.name + "…";
+            try {
+              const x = await importAgenda(c.id, "");
+              n += x.n;
+              h += x.h;
+            } catch (err) {
+              bad.push(c.name);
+            }
+          }
+          o.textContent =
+            `Added ${n}; ${h} stored away.` +
+            (bad.length
+              ? " Could not read: " + bad.join(", ") + " (paste their text instead)."
+              : "");
+        }
+      });
+      /* ============================================================
+         TIMER
+         ============================================================ */
+      let TM = {
+        mode: "Focus",
+        len: { Focus: 25, Short: 5, Long: 15 },
+        end: 0,
+        left: 25 * 60,
+        run: false,
+        done: 0,
+      };
+      $("#v-timer").innerHTML =
+        `<div class="card"><div class="row">${["Focus", "Short", "Long"].map((m) => `<button class="btn" data-m="${m}">${m === "Focus" ? "Focus" : m + " break"}</button>`).join("")}</div>
+<div class="big" id="tt">25:00</div><div class="row" style="justify-content:center"><button class="btn pri" id="ts">Start</button><button class="btn" id="tr">Reset</button></div>
+<div class="row" style="justify-content:center"><label class="mut">Focus min <input id="lf" type="number" min="1" value="25" style="width:64px"></label><label class="mut">Short <input id="ls" type="number" min="1" value="5" style="width:64px"></label><label class="mut">Long <input id="ll" type="number" min="1" value="15" style="width:64px"></label></div>
+<p class="mut" style="text-align:center" id="tc">Focus sessions done: 0</p></div>`;
+      const tDraw = () => {
+        const s = Math.max(0, TM.left);
+        $("#tt").textContent =
+          String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+        $("#ts").textContent = TM.run ? "Pause" : "Start";
+        document.title = TM.run ? $("#tt").textContent + " · Study Hub" : "Study Hub";
+        document
+          .querySelectorAll("[data-m]")
+          .forEach((b) => b.classList.toggle("pri", b.dataset.m === TM.mode));
+      };
+      setInterval(() => {
+        if (!TM.run) return;
+        TM.left = Math.round((TM.end - Date.now()) / 1000);
+        if (TM.left <= 0) {
+          TM.run = false;
+          TM.left = 0;
+          if (TM.mode === "Focus") {
+            TM.done++;
+            addXP(10, "Focus session");
+            stat("focus");
+          }
+          $("#tc").textContent = "Focus sessions done: " + TM.done;
+          alertUser(
+            TM.mode === "Focus" ? "Focus session complete" : "Break over",
+            TM.mode === "Focus" ? "Time for a break." : "Back to work.",
+          );
+        }
+        tDraw();
+      }, 500);
+      const tSet = (m) => {
+        TM.mode = m;
+        TM.run = false;
+        TM.left = TM.len[m] * 60;
+        tDraw();
+      };
+      $("#v-timer").onclick = (e) => {
+        const d = e.target.dataset;
+        if (d.m) tSet(d.m);
+        if (e.target.id === "ts") {
+          if (TM.run) {
+            TM.run = false;
+            TM.left = Math.round((TM.end - Date.now()) / 1000);
+          } else {
+            TM.end = Date.now() + TM.left * 1000;
+            TM.run = true;
+            try {
+              AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+            } catch (x) {}
+          }
+          tDraw();
+        }
+        if (e.target.id === "tr") tSet(TM.mode);
+      };
+      $("#v-timer").onchange = (e) => {
+        const m = { lf: "Focus", ls: "Short", ll: "Long" }[e.target.id];
+        if (m) {
+          TM.len[m] = Math.max(1, +e.target.value || 1);
+          if (m === TM.mode) tSet(m);
+        }
+      };
+      /* ============================================================
+         AI TUTOR
+         ============================================================ */
+      $("#v-ai").innerHTML =
+        `<div class="card"><div class="row"><h2 style="margin:0">🤖 AI tutor</h2><button class="btn" id="cn2" style="margin-left:auto">New chat</button></div>
+<div id="clog" class="clog" aria-live="polite"></div>
+<div class="row"><button class="btn" data-ch="cards">🃏 Flashcards</button><button class="btn" data-ch="quiz">📝 Quiz me</button><button class="btn" data-ch="sum">📄 Summarize</button><button class="btn" data-ch="eli">🧒 Explain simply</button><button class="btn" data-ch="plan">📅 Study plan</button></div>
+<div class="row" style="align-items:flex-end;flex-wrap:nowrap"><textarea id="cin" rows="2" placeholder="Ask anything, paste notes, or say “make flashcards on photosynthesis”…" style="min-height:48px;flex:1;width:auto"></textarea><button class="btn pri" id="csn">Send</button></div><div class="mut" id="as"></div></div><div id="ao"></div>`;
+      let deck = [],
+        di = 0,
+        flipped = false,
+        quiz = [],
+        qi = 0,
+        qs = 0;
+      const drawDeck = () => {
+        const c = deck[di];
+        $("#ao").innerHTML =
+          `<div class="card"><div class="mut">Card ${di + 1} of ${deck.length} · tap to flip</div><div class="flip" id="fl">${md(flipped ? c.a : c.q)}</div><div class="row" style="justify-content:center"><button class="btn" id="fp">←</button><button class="btn" id="fs">Shuffle</button><button class="btn" id="fn">→</button></div></div>`;
+        $("#fl").onclick = () => {
+          flipped = !flipped;
+          drawDeck();
+        };
+        $("#fp").onclick = () => {
+          di = (di + deck.length - 1) % deck.length;
+          flipped = false;
+          drawDeck();
+        };
+        $("#fn").onclick = () => {
+          di = (di + 1) % deck.length;
+          flipped = false;
+          drawDeck();
+        };
+        $("#fs").onclick = () => {
+          deck.sort(() => Math.random() - 0.5);
+          di = 0;
+          flipped = false;
+          drawDeck();
+        };
+      };
+      const drawQ = () => {
+        if (qi >= quiz.length) {
+          $("#ao").innerHTML = `<div class="card"><h2>Score: ${qs} / ${quiz.length}</h2></div>`;
+          addXP(qs * 2, "Quiz");
+          if (qs === quiz.length) stat("perfect");
+          chatNote(
+            `You scored **${qs}/${quiz.length}** on the quiz${qs ? " (⭐ +" + qs * 2 + " XP)" : ""}. ${qs === quiz.length ? "Perfect! 🎉" : qs >= quiz.length / 2 ? "Nice work. Want me to explain any you missed?" : "Good effort. Want me to go over the ones you missed?"}`,
+          );
+          return;
+        }
+        const q = quiz[qi];
+        $("#ao").innerHTML =
+          `<div class="card"><div class="mut">Question ${qi + 1} of ${quiz.length}</div><p><b>${inl(q.q)}</b></p>${q.options.map((o, i) => `<button class="btn opt" data-o="${i}">${inl(o)}</button>`).join("")}<p class="mut" id="qe"></p></div>`;
+        document.querySelectorAll(".opt").forEach(
+          (b) =>
+            (b.onclick = () => {
+              const i = +b.dataset.o;
+              document.querySelectorAll(".opt").forEach((x) => {
+                x.disabled = true;
+                if (+x.dataset.o === q.answer) x.classList.add("good");
+              });
+              if (i !== q.answer) {
+                b.classList.add("bad");
+                sfx(false);
+              } else {
+                qs++;
+                sfx(true);
+              }
+              $("#qe").innerHTML =
+                `<b>${i === q.answer ? "✅ Correct!" : "❌ Not quite."}</b> ` +
+                inl(q.why || "") +
+                ' <button class="btn pri" id="qn">Next</button>';
+              $("#qn").onclick = () => {
+                qi++;
+                drawQ();
+              };
+            }),
+        );
+      };
+      let CALL = false,
+        CBUSY = false,
+        QPREV = [];
+      const tfmt = (ts) =>
+        new Date(ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      const CH = {
+        cards: "Make flashcards",
+        quiz: "Quiz me",
+        sum: "Summarize this",
+        eli: "Explain this simply",
+        plan: "Make me a study plan",
+      };
+      const TASK = {
+        sum: "Task: summarize the material into concise study notes with key terms.",
+        eli: "Task: explain the material simply, with an analogy and one example.",
+        plan: "Task: build a realistic study plan with steps and time estimates.",
+      };
+      function intent(t) {
+        const l = t.toLowerCase();
+        if (/\bflash ?cards?\b/.test(l)) return "cards";
+        if (
+          /\b(quiz|test) me\b|practice (quiz|questions|test)|(make|give|create|write)\b.{0,20}\bquiz\b/.test(
+            l,
+          )
+        )
+          return "quiz";
+        return "chat";
+      }
+      function renderChat() {
+        const L = $("#clog");
+        if (!L) return;
+        const all = S.chat || [],
+          shown = CALL ? all : all.slice(-16),
+          more = all.length - shown.length;
+        L.innerHTML =
+          (more > 0
+            ? `<button class="btn" data-more="1" style="align-self:center">Show ${more} earlier message${more > 1 ? "s" : ""}</button>`
+            : "") +
+          (shown.length
+            ? shown
+                .map((m) => {
+                  if (m.r === "u") {
+                    const t =
+                      m.t.length > 600
+                        ? m.t.slice(0, 280) + "… [" + m.t.length + " characters pasted]"
+                        : m.t;
+                    return `<div class="msg u">${esc(t).replace(/\n/g, "<br>")}<div class="ts">${tfmt(m.ts)}</div></div>`;
+                  }
+                  return `<div class="msg a">${m.t ? md(m.t) : '<span class="typing"><span></span><span></span><span></span></span>'}${m.btn && m.t ? `<div class="row"><button class="btn pri" ${m.btn.set ? `data-study="${m.btn.set}"` : 'data-quizgo="1"'}>${esc(m.btn.label)}</button></div>` : ""}${m.t ? `<div class="ts">${tfmt(m.ts)}</div>` : ""}</div>`;
+                })
+                .join("")
+            : `<div class="msg a">Hi! I’m your study tutor. Ask me anything, paste your notes, or just say something like “make flashcards on photosynthesis” or “quiz me on this”.<div class="mut" style="margin-top:6px">Enter sends, Shift+Enter adds a new line. Your chat is saved here.</div></div>`);
+        L.scrollTop = L.scrollHeight;
+      }
+      function chatNote(t) {
+        (S.chat = S.chat || []).push({ r: "a", t, ts: Date.now() });
+        if (S.chat.length > 40) S.chat = S.chat.slice(-40);
+        save();
+        renderChat();
+      }
+      async function sendChat(text, kind) {
+        text = text.trim();
+        if (!text || CBUSY) return;
+        kind = kind || intent(text);
+        CBUSY = true;
+        $("#csn").disabled = true;
+        $("#as").textContent = "";
+        S.chat = S.chat || [];
+        const big = S.chat
+            .slice(-8)
+            .map(
+              (m) =>
+                (m.r === "u" ? "Student: " : "Tutor: ") + m.t.slice(0, m.r === "a" ? 1500 : 500),
+            )
+            .join("\n"),
+          long = wantsLong(text) && kind !== "cards" && kind !== "quiz",
+          hist = S.chat
+            .slice(-4)
+            .map(
+              (m) =>
+                (m.r === "u" ? "Student: " : "Tutor: ") +
+                m.t.slice(0, long && m.r === "a" ? 3500 : 400),
+            )
+            .join("\n");
+        stat("chat");
+        S.chat.push({ r: "u", t: text, ts: Date.now() });
+        const a = { r: "a", t: "", ts: Date.now() };
+        S.chat.push(a);
+        renderChat();
+        try {
+          if (kind === "cards" || kind === "quiz") {
+            const sm = await getSample(),
+              src =
+                (big ? "Conversation so far:\n" + big + "\n\n" : "") +
+                "Student's latest request: " +
+                text.slice(0, 12000);
+            if (kind === "cards") {
+              const r = await sm.json(
+                  'Make 10 study flashcards about the TOPIC the student is studying. Work out the topic from the latest request, or else from the conversation. Base the cards on the key facts and concepts in the tutor\'s explanations. Do not simply copy the questions the student asked; write cards that help them learn and remember the material (terms, definitions, causes, steps, examples). Return ONLY a JSON array of {"q":string,"a":string}. Markdown like **bold** is allowed inside strings.\n\n' +
+                    src,
+                ),
+                cs = (Array.isArray(r) ? r : [])
+                  .filter((x) => x.q && x.a)
+                  .map((x) => ({ q: String(x.q), a: String(x.a) }));
+              if (!cs.length) throw new Error("No flashcards came back. Try rewording.");
+              const id = uid();
+              (S.sets = S.sets || []).unshift({
+                id,
+                name:
+                  text
+                    .replace(
+                      /^(make|create|give me)( me)?( some)?( flash ?cards?)?( (on|about|for|from))?:?\s*/i,
+                      "",
+                    )
+                    .replace(/\s+/g, " ")
+                    .slice(0, 32) || "Chat cards",
+                date: Date.now(),
+                cards: cs,
+              });
+              a.t = `Done! I made **${cs.length} flashcards** and saved them as a set in 🗂 Cards. Want me to quiz you on them too?`;
+              a.btn = { label: "Study these cards", set: id };
+            } else {
+              const r = await sm.json(
+                  "Write a 5-question multiple-choice quiz about the TOPIC the student is studying. Work out the topic from the latest request (if they named one, quiz on that), or else from what you have been explaining in the conversation. Base the questions on the key facts and concepts in the tutor's explanations. IMPORTANT: do NOT reuse, repeat or rephrase any question the student already asked; write NEW questions that check whether they understood the answers and concepts. Mix recall with application questions, and make the wrong options plausible. " +
+                    (QPREV.length
+                      ? "Do not repeat these earlier quiz questions: " + QPREV.join(" | ") + ". "
+                      : "") +
+                    'Return ONLY a JSON array of {"q":string,"options":[4 strings],"answer":index 0-3,"why":short explanation}.\n\n' +
+                    src,
+                ),
+                qz = (Array.isArray(r) ? r : []).filter(
+                  (x) =>
+                    x.q &&
+                    Array.isArray(x.options) &&
+                    x.options.length > 1 &&
+                    Number.isInteger(x.answer),
+                );
+              if (!qz.length) throw new Error("No quiz came back. Try rewording.");
+              QPREV = [...QPREV, ...qz.map((x) => String(x.q).slice(0, 120))].slice(-30);
+              quiz = qz;
+              qi = 0;
+              qs = 0;
+              a.t = `Here’s a **${qz.length}-question quiz**. Ready when you are!`;
+              a.btn = { label: "Start quiz", quiz: true };
+            }
+          } else {
+            a.t = await ask(
+              `You are a warm, encouraging study tutor chatting with a student. Be natural and concise, like a good tutor texting: short paragraphs, plain words, Markdown (bold key terms, bullets when helpful). If the student pasted notes, work from them. Ask a short follow-up question only when it helps. ${long ? longHint(text) : "Keep replies under about 120 words unless asked for more."}\n${TASK[kind] || ""}\n\nRECENT CONVERSATION:\n${hist || "(none yet)"}\n\nStudent: ${text.slice(0, 12000)}\nTutor:`,
+              (t) => {
+                a.t = t;
+                renderChat();
+              },
+              true,
+              long ? 8192 : 0,
+            );
+          }
+        } catch (err) {
+          a.t = "Sorry, I hit a snag: " + ((err && err.message) || err);
+        }
+        a.ts = Date.now();
+        if (S.chat.length > 40) S.chat = S.chat.slice(-40);
+        save();
+        CBUSY = false;
+        $("#csn").disabled = false;
+        renderChat();
+      }
+      function submitChat() {
+        const i = $("#cin"),
+          t = i.value;
+        if (!t.trim()) return;
+        i.value = "";
+        i.style.height = "";
+        sendChat(t);
+      }
+      let cnTimer = null;
+      $("#v-ai").addEventListener("click", (e) => {
+        const d = e.target.dataset,
+          id = e.target.id;
+        if (d.ch) {
+          const t = $("#cin").value.trim();
+          if (!t && !(S.chat || []).length) {
+            $("#as").textContent = "Type a topic or paste notes first, then tap again.";
+            return;
+          }
+          $("#cin").value = "";
+          $("#cin").style.height = "";
+          sendChat(t ? CH[d.ch] + ": " + t : CH[d.ch] + " from what we’ve talked about", d.ch);
+        }
+        if (id === "csn") submitChat();
+        if (id === "cn2") {
+          if (e.target.dataset.sure) {
+            S.chat = [];
+            CALL = false;
+            save();
+            renderChat();
+            e.target.textContent = "New chat";
+            delete e.target.dataset.sure;
+            clearTimeout(cnTimer);
+          } else {
+            e.target.dataset.sure = "1";
+            e.target.textContent = "Clear this chat?";
+            cnTimer = setTimeout(() => {
+              e.target.textContent = "New chat";
+              delete e.target.dataset.sure;
+            }, 3000);
+          }
+        }
+        if (d.more) {
+          CALL = true;
+          renderChat();
+        }
+        if (d.study) {
+          const x = (S.sets || []).find((x) => x.id === d.study);
+          if (x) {
+            deck = x.cards.filter((c) => c.q || c.a).map((c) => ({ q: c.q, a: c.a }));
+            di = 0;
+            flipped = false;
+            if (deck.length) {
+              drawDeck();
+              $("#ao").scrollIntoView({ block: "start" });
+            }
+          }
+        }
+        if (d.quizgo) {
+          if (quiz.length) {
+            qi = 0;
+            qs = 0;
+            drawQ();
+            $("#ao").scrollIntoView({ block: "start" });
+          } else chatNote("That quiz has expired. Ask me for a new one!");
+        }
+      });
+      $("#v-ai").addEventListener("keydown", (e) => {
+        if (e.target.id === "cin" && e.key === "Enter" && !e.shiftKey && !e.isComposing) {
+          e.preventDefault();
+          submitChat();
+        }
+      });
+      $("#v-ai").addEventListener("input", (e) => {
+        if (e.target.id === "cin") {
+          e.target.style.height = "auto";
+          e.target.style.height = Math.min(e.target.scrollHeight, 160) + "px";
+        }
+      });
+      const inl = (t) =>
+        esc(t)
+          .replace(/`([^`]+)`/g, "<code>$1</code>")
+          .replace(/\*\*\*(.+?)\*\*\*/g, "<b><i>$1</i></b>")
+          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+          .replace(/__(.+?)__/g, "<u>$1</u>")
+          .replace(/(^|[^*])\*([^*\s][^*]*?)\*(?!\*)/g, "$1<i>$2</i>")
+          .replace(/~~(.+?)~~/g, "<s>$1</s>");
+      function md(t) {
+        let o = "",
+          ul = false,
+          m;
+        for (const L of String(t).split("\n")) {
+          if ((m = L.match(/^\s*[-*•]\s+(.*)/))) {
+            if (!ul) {
+              o += "<ul>";
+              ul = true;
+            }
+            o += "<li>" + inl(m[1]) + "</li>";
+            continue;
+          }
+          if (ul) {
+            o += "</ul>";
+            ul = false;
+          }
+          if ((m = L.match(/^(#{1,3})\s+(.*)/))) {
+            const n = m[1].length + 2;
+            o += `<h${n}>` + inl(m[2]) + `</h${n}>`;
+          } else if (L.trim()) o += "<p>" + inl(L) + "</p>";
+        }
+        return o + (ul ? "</ul>" : "");
+      }
+      /* ============================================================
+         FLASHCARD LIBRARY
+         ============================================================ */
+      let cs = null;
+      function rCards() {
+        const sets = S.sets || (S.sets = []),
+          cur = sets.find((x) => x.id === cs);
+        let h;
+        if (cur) {
+          h =
+            `<div class="card"><div class="row"><button class="btn" data-bk="1">← All sets</button><input data-sn="1" class="grow" value="${esc(cur.name)}"><button class="btn pri" data-st="${cur.id}">Study</button></div><p class="mut">Tip: use **bold**, *italic*, __underline__ and ## headings in any card.</p></div>` +
+            cur.cards
+              .map(
+                (c, i) =>
+                  `<div class="card"><div class="row"><b class="mut">Card ${i + 1}</b><button class="btn" data-dc="${i}" style="margin-left:auto" aria-label="Delete card">✕</button></div><textarea data-cq="${i}" placeholder="Front / question" style="min-height:60px">${esc(c.q)}</textarea><textarea data-ca="${i}" placeholder="Back / answer" style="min-height:60px;margin-top:6px">${esc(c.a)}</textarea></div>`,
+              )
+              .join("") +
+            `<div class="row"><button class="btn pri" data-ac="1">+ Add card</button><button class="btn" data-ds="${cur.id}">Delete set</button></div>`;
+        } else
+          h =
+            `<div class="card"><h2>Flashcard sets</h2><div class="row"><input id="sn" class="grow" placeholder="New set name"><button class="btn pri" data-ns="1">Create empty set</button></div><p class="mut">Sets the AI makes are saved here automatically.</p></div>` +
+            (sets.length > 1
+              ? `<div class="card"><h2>Combine sets</h2><p class="mut">Tick two or more sets below, name the new set, then combine.</p><div class="row"><input id="cmn" class="grow" placeholder="New set name"><label><input type="checkbox" id="cmd" checked> Remove duplicates</label><label><input type="checkbox" id="cmk" checked> Keep originals</label><button class="btn pri" id="cmb">Combine selected (${CMB.size})</button></div><div class="mut" id="cmm"></div></div>`
+              : "") +
+            (sets
+              .map(
+                (x) =>
+                  `<div class="card"><div class="row"><label style="display:flex;align-items:center"><input type="checkbox" data-cb="${x.id}" ${CMB.has(x.id) ? "checked" : ""} aria-label="Select set"></label><div class="grow"><b>${esc(x.name)}</b><div class="mut">${x.cards.length} cards · ${new Date(x.date).toLocaleDateString()}</div></div><button class="btn" data-ed="${x.id}">Edit</button><button class="btn pri" data-st="${x.id}">Study</button><button class="btn" data-ds="${x.id}">Delete</button></div></div>`,
+              )
+              .join("") ||
+              '<p class="mut">No sets yet. Make flashcards in the AI Tutor or create one above.</p>');
+        $("#v-cards").innerHTML = h;
+      }
+      $("#v-cards").addEventListener("click", (e) => {
+        const d = e.target.dataset,
+          sets = S.sets,
+          cur = sets.find((x) => x.id === cs);
+        if (d.bk) {
+          cs = null;
+          rCards();
+        }
+        if (d.ed) {
+          cs = d.ed;
+          rCards();
+        }
+        if (d.ns) {
+          const x = {
+            id: uid(),
+            name: $("#sn").value.trim() || "Untitled set",
+            date: Date.now(),
+            cards: [{ q: "", a: "" }],
+          };
+          sets.unshift(x);
+          cs = x.id;
+          save();
+          rCards();
+        }
+        if (d.ac && cur) {
+          cur.cards.push({ q: "", a: "" });
+          save();
+          rCards();
+        }
+        if (d.dc && cur) {
+          cur.cards.splice(+d.dc, 1);
+          save();
+          rCards();
+        }
+        if (d.ds) {
+          if (d.sure) {
+            S.sets = sets.filter((x) => x.id !== d.ds);
+            cs = null;
+            save();
+            rCards();
+          } else {
+            e.target.dataset.sure = "1";
+            e.target.textContent = "Click again to delete";
+          }
+        }
+        if (d.st) {
+          const x = sets.find((x) => x.id === d.st),
+            c = x.cards.filter((c) => c.q || c.a);
+          if (!c.length) return;
+          deck = c.map((k) => ({ q: k.q, a: k.a }));
+          di = 0;
+          flipped = false;
+          tab = "ai";
+          show();
+          drawDeck();
+        }
+      });
+      $("#v-cards").addEventListener("change", (e) => {
+        const d = e.target.dataset,
+          cur = S.sets.find((x) => x.id === cs);
+        if (!cur) return;
+        if (d.sn) cur.name = e.target.value;
+        if (d.cq !== undefined) cur.cards[+d.cq].q = e.target.value;
+        if (d.ca !== undefined) cur.cards[+d.ca].a = e.target.value;
+        save();
+      });
+      /* ============================================================
+         FOCUS MODES + ACCESSIBLE READER
+         ============================================================ */
+      const FONTS = {
+        def: "",
+        dys: "Lexend,Verdana,Tahoma,sans-serif",
+        hyp: '"Atkinson Hyperlegible",Verdana,sans-serif',
+        serif: 'Georgia,"Times New Roman",serif',
+      };
+      const TINTS = {
+        cream: ["#f8f1dc", "#fffaf0", "#2b2b2b", "#e2d8b8", "#6b6455", "#8a5a00", "#fff"],
+        blue: ["#e3eefb", "#f2f8ff", "#1b2733", "#bcd0e8", "#546478", "#1d4ed8", "#fff"],
+        yellow: ["#fff7b8", "#fffbd6", "#222", "#e6dc86", "#665f2e", "#8a5a00", "#fff"],
+        mint: ["#e0f3e8", "#f0fbf4", "#1f2a24", "#b8dcc6", "#4f6a5a", "#0f766e", "#fff"],
+        dark: ["#121212", "#1c1c1c", "#e8e8e8", "#333", "#a0a0a0", "#8b85ff", "#14142a"],
+        contrast: ["#000", "#000", "#fff", "#fff", "#ddd", "#ffea00", "#000"],
+      };
+      const PRE = {
+        adhd: {
+          font: "def",
+          fs: 18,
+          lh: 1.8,
+          ls: 0.02,
+          w: 60,
+          tint: "cream",
+          rm: true,
+          ruler: true,
+          one: true,
+          step: true,
+        },
+        dys: {
+          font: "dys",
+          fs: 19,
+          lh: 1.9,
+          ls: 0.06,
+          w: 60,
+          tint: "cream",
+          rm: false,
+          ruler: true,
+          one: false,
+          step: false,
+        },
+        low: {
+          font: "hyp",
+          fs: 24,
+          lh: 1.7,
+          ls: 0.04,
+          w: 55,
+          tint: "contrast",
+          rm: false,
+          ruler: false,
+          one: false,
+          step: false,
+        },
+        calm: {
+          font: "def",
+          fs: 17,
+          lh: 1.7,
+          ls: 0.02,
+          w: 65,
+          tint: "mint",
+          rm: true,
+          ruler: false,
+          one: false,
+          step: false,
+        },
+        off: {
+          font: "def",
+          fs: 15,
+          lh: 1.45,
+          ls: 0,
+          w: 70,
+          tint: "none",
+          rm: false,
+          ruler: false,
+          one: false,
+          step: false,
+        },
+      };
+      const THEMES = {
+        regular: { n: "Regular" },
+        pixel: {
+          n: "Pixel",
+          c: ["#1a1c2c", "#2a2d4a", "#f4f4f4", "#566c86", "#94b0c2", "#ffcd75", "#1a1c2c"],
+          ff: '"Press Start 2P","Courier New",monospace',
+          fs: "11px",
+          lh: "1.9",
+          cls: "th-pixel",
+        },
+        cartoon: {
+          n: "Cartoon",
+          c: ["#fff3c4", "#ffffff", "#2d2d2d", "#2d2d2d", "#6b6b6b", "#ff6b6b", "#ffffff"],
+          ff: 'Fredoka,"Comic Sans MS","Chalkboard SE",sans-serif',
+          cls: "th-cartoon",
+        },
+        neon: {
+          n: "Neon",
+          c: ["#0b0b16", "#151528", "#f0f0ff", "#ff2bd6", "#9a9ad0", "#00f0ff", "#00131a"],
+          cls: "th-neon",
+        },
+        notebook: {
+          n: "Notebook",
+          c: ["#f4efe1", "#fffdf5", "#2c2c54", "#c9c1a8", "#6b6a85", "#c0392b", "#ffffff"],
+          ff: 'Georgia,"Times New Roman",serif',
+        },
+        terminal: {
+          n: "Terminal",
+          c: ["#000000", "#001a00", "#33ff33", "#33ff33", "#1fa81f", "#33ff33", "#000000"],
+          ff: '"Courier New",monospace',
+          cls: "th-terminal",
+        },
+        pastel: {
+          n: "Pastel",
+          c: ["#fdf2f8", "#ffffff", "#4a3f55", "#f3cfe3", "#85748f", "#a78bfa", "#ffffff"],
+          cls: "th-pastel",
+        },
+      };
+      const lum = (h) => {
+        const n = parseInt(h.slice(1), 16);
+        return (0.299 * ((n >> 16) & 255) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+      };
+      function applyAcc() {
+        const a = S.acc,
+          st = document.documentElement.style,
+          set = (k, v) => (v === "" || v == null ? st.removeProperty(k) : st.setProperty(k, v)),
+          th = THEMES[S.theme] || THEMES.regular;
+        set("--ff", FONTS[a.font] || th.ff || "");
+        set("--fs", a.fs == 15 ? th.fs || "" : a.fs + "px");
+        set("--lh", a.lh == 1.45 ? th.lh || "" : String(a.lh));
+        set("--ls", a.ls ? a.ls + "em" : "");
+        set("--w", a.w + "ch");
+        const t = TINTS[a.tint] || null,
+          cs = t || th.c || null;
+        ["--bg", "--card", "--tx", "--bd", "--mut", "--ac", "--acx"].forEach((k, i) =>
+          set(k, cs ? cs[i] : ""),
+        );
+        if (!t && S.accent) {
+          set("--ac", S.accent);
+          set("--acx", lum(S.accent) > 0.55 ? "#111" : "#fff");
+        }
+        const R = document.documentElement;
+        if (S.theme === "regular" && !t && S.mode !== "auto") R.setAttribute("data-theme", S.mode);
+        else R.removeAttribute("data-theme");
+        document.body.className = document.body.className.replace(/\bth-\w+/g, "").trim();
+        if (th.cls) document.body.classList.add(th.cls);
+        document.body.classList.toggle("rm", !!a.rm);
+      }
+      function rFocus() {
+        const a = S.acc,
+          o = (k, l) => `<option value="${k}" ${a.font === k ? "selected" : ""}>${l}</option>`,
+          tn = (k, l) => `<option value="${k}" ${a.tint === k ? "selected" : ""}>${l}</option>`,
+          sl = (k, lab, mn, mx, sp, u) =>
+            `<div class="row"><label class="grow">${lab}: <b id="lb-${k}">${a[k]}${u}</b><br><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${sp}" value="${a[k]}" style="width:100%"></label></div>`,
+          ck = (k, l) =>
+            `<label style="display:block;margin:6px 0"><input type="checkbox" data-k="${k}" ${a[k] ? "checked" : ""}> ${l}</label>`;
+        $("#v-focus").innerHTML =
+          `<div class="card"><h2>Focus profiles</h2><div class="row"><button class="btn pri" data-pre="adhd">ADHD focus</button><button class="btn pri" data-pre="dys">Dyslexia friendly</button><button class="btn pri" data-pre="low">Low vision</button><button class="btn pri" data-pre="calm">Calm / sensory</button><button class="btn" data-pre="off">Reset</button></div><p class="mut">Profiles change fonts, spacing, colors and reading tools across the whole app. Fine-tune below for dyslexia, ADHD, autism, vision or other needs.</p></div>
+ <div class="card"><h2>Customize</h2><div class="row"><label>Font <select data-k="font">${o("def", "Default")}${o("dys", "Dyslexia friendly (Lexend)")}${o("hyp", "High legibility (Atkinson)")}${o("serif", "Serif")}</select></label><label>Color <select data-k="tint">${tn("none", "App default")}${tn("cream", "Cream")}${tn("blue", "Soft blue")}${tn("yellow", "Yellow")}${tn("mint", "Mint")}${tn("dark", "Dark")}${tn("contrast", "High contrast")}</select></label></div>
+ ${sl("fs", "Text size", 12, 34, 1, "px")}${sl("lh", "Line spacing", 1.3, 2.4, 0.1, "")}${sl("ls", "Letter spacing", 0, 0.15, 0.01, "em")}${sl("w", "Reading width", 40, 90, 5, "ch")}
+ ${ck("ruler", "Reading ruler (dims everything except the line you point at)")}${ck("step", "Reader shows one short part at a time")}${ck("one", "To-Do shows only my next task")}${ck("rm", "Reduce motion")}</div>
+ <div class="card"><h2>Accessible reader</h2><p class="mut">Paste a link and the AI turns the page into a clean, distraction-free article. Choose <b>Original text</b> to keep the article exactly as written and only remove menus, ads and clutter (instant, no AI rewrite). If a site blocks loading, paste its text instead.</p>
+ <div class="row"><input id="ru" class="grow" placeholder="https://…"><select id="rl"><option value="easy">Easy words</option><option value="vlow">Very simple</option><option value="std">Lightly simplified</option><option value="orig">Original text (just remove clutter)</option></select></div>
+ <div class="row"><input id="jk" type="text" autocomplete="off" class="grow" placeholder="${jinaKey() ? "Jina key saved ✓ (paste a new one to replace, clear to remove)" : "Jina API key (optional, helps pages load)"}"></div><textarea id="rt" placeholder="…or paste the article text here"></textarea><div class="row"><button class="btn pri" id="rg">Make accessible article</button><span class="mut" id="rs"></span></div></div>
+ ${(S.articles || []).length ? `<div class="card"><h2>Saved articles</h2>${S.articles.map((x) => `<div class="row"><div class="grow"><b>${esc(x.title)}</b><div class="mut">${new Date(x.date).toLocaleDateString()}</div></div><button class="btn pri" data-oa="${x.id}">Read</button><button class="btn" data-da="${x.id}" aria-label="Delete">✕</button></div>`).join("")}</div>` : ""}`;
+      }
+      $("#v-focus").addEventListener("input", (e) => {
+        const k = e.target.dataset.k;
+        if (!k) return;
+        const a = S.acc;
+        a[k] =
+          e.target.type === "checkbox"
+            ? e.target.checked
+            : e.target.type === "range"
+              ? +e.target.value
+              : e.target.value;
+        const lb = $("#lb-" + k);
+        if (lb) lb.textContent = a[k] + ({ fs: "px", ls: "em", w: "ch" }[k] || "");
+        applyAcc();
+        save();
+      });
+      $("#v-focus").addEventListener("change", (e) => {
+        if (e.target.id === "jk") {
+          const v = e.target.value.trim();
+          try {
+            if (v) localStorage.setItem("jina_key", v);
+            else localStorage.removeItem("jina_key");
+          } catch (x) {}
+          rFocus();
+          $("#rs").textContent = v ? "Jina key saved." : "Jina key removed.";
+        }
+      });
+      $("#v-focus").addEventListener("click", (e) => {
+        const d = e.target.dataset;
+        if (d.pre) {
+          S.acc = { ...PRE[d.pre] };
+          applyAcc();
+          if (d.pre !== "off") stat("profile");
+          else save();
+          rFocus();
+        }
+        if (e.target.id === "rg") makeArticle();
+        if (d.oa) {
+          const x = S.articles.find((x) => x.id === d.oa);
+          RD.md = x.md;
+          RD.i = 0;
+          RD.chat = [];
+          openReader();
+        }
+        if (d.da) {
+          S.articles = S.articles.filter((x) => x.id !== d.da);
+          save();
+          rFocus();
+        }
+      });
+      let RD = { md: "", i: 0, sp: false, tok: 0, chat: [], ai: false, sel: "", busy: false };
+      const secs = (m) => {
+        const p = m.split(/\n(?=## )/);
+        if (p.length > 1) return p;
+        const q = m.split(/\n\n+/),
+          o = [];
+        for (let i = 0; i < q.length; i += 3) o.push(q.slice(i, i + 3).join("\n\n"));
+        return o;
+      };
+      function openReader() {
+        $("#rd").classList.remove("hide");
+        document.body.style.overflow = "hidden";
+        const r = $("#ruler");
+        r.classList.toggle("hide", !S.acc.ruler);
+        r.style.top = "35vh";
+        drawReader();
+      }
+      function closeReader() {
+        RD.ai = false;
+        $("#rai").classList.add("hide");
+        $("#rd").classList.remove("ai");
+        try {
+          speechSynthesis.cancel();
+        } catch (e) {}
+        RD.sp = false;
+        $("#rd").classList.add("hide");
+        $("#ruler").classList.add("hide");
+        document.body.style.overflow = "";
+      }
+      function drawReader() {
+        const a = S.acc,
+          sc = secs(RD.md || ""),
+          n = Math.max(1, sc.length);
+        RD.i = Math.min(Math.max(RD.i, 0), n - 1);
+        const body = md(a.step ? sc[RD.i] || "Writing…" : RD.md || "Writing…");
+        $("#rd").innerHTML =
+          `<div class="rwrap"><div class="rbar"><button class="btn" data-r="x">✕ Close</button><button class="btn" data-r="s">${RD.sp ? "■ Stop" : "🔊 Listen"}</button><button class="btn" data-r="m">A−</button><button class="btn" data-r="p">A+</button><button class="btn" data-r="t">${a.step ? "Show all" : "Step by step"}</button><button class="btn" data-r="a">🤖 Ask AI</button></div>${a.step ? `<div class="bar"><i style="width:${Math.round(((RD.i + 1) / n) * 100)}%"></i></div><div class="mut">Part ${RD.i + 1} of ${n}</div>` : ""}<article class="md rart">${body}</article>${a.step ? `<div class="row" style="justify-content:space-between"><button class="btn" data-r="b" ${RD.i ? "" : "disabled"}>← Back</button><button class="btn pri" data-r="n" ${RD.i < n - 1 ? "" : "disabled"}>Next →</button></div>` : ""}</div>`;
+      }
+      function speak() {
+        if (!("speechSynthesis" in window)) return;
+        speechSynthesis.cancel();
+        RD.sp = !RD.sp;
+        const tok = ++RD.tok;
+        if (RD.sp) {
+          const t = (S.acc.step ? secs(RD.md)[RD.i] || "" : RD.md)
+              .replace(/[#*_`~>]/g, "")
+              .replace(/^\s*-\s+/gm, ""),
+            L = t.split(/\n+/).filter((x) => x.trim()),
+            us = L.map((l) => {
+              const u = new SpeechSynthesisUtterance(l);
+              u.rate = 0.95;
+              return u;
+            });
+          if (us.length)
+            us[us.length - 1].onend = () => {
+              if (RD.tok === tok) {
+                RD.sp = false;
+                drawReader();
+              }
+            };
+          us.forEach((u) => speechSynthesis.speak(u));
+        }
+        drawReader();
+      }
+      $("#rd").addEventListener("click", (e) => {
+        const r = e.target.dataset.r,
+          a = S.acc;
+        if (!r) return;
+        if (r === "x") return closeReader();
+        if (r === "s") return speak();
+        if (r === "a") {
+          RD.ai = !RD.ai;
+          return toggleAI();
+        }
+        if (r === "m" || r === "p") {
+          a.fs = Math.min(40, Math.max(12, a.fs + (r === "p" ? 2 : -2)));
+          applyAcc();
+          save();
+        }
+        if (r === "t") {
+          a.step = !a.step;
+          RD.i = 0;
+          save();
+        }
+        if (r === "n") RD.i++;
+        if (r === "b") RD.i--;
+        drawReader();
+        if (r === "n" || r === "b" || r === "t") $("#rd").scrollTop = 0;
+      });
+      $("#rd").addEventListener("mousemove", (e) => {
+        if (S.acc.ruler) $("#ruler").style.top = e.clientY - 28 + "px";
+      });
+      $("#rd").addEventListener(
+        "touchmove",
+        (e) => {
+          if (S.acc.ruler && e.touches[0]) $("#ruler").style.top = e.touches[0].clientY - 28 + "px";
+        },
+        { passive: true },
+      );
+      document.addEventListener("keydown", (e) => {
+        if ($("#rd").classList.contains("hide")) return;
+        if (/INPUT|TEXTAREA/.test(e.target.tagName) && e.key !== "Escape") return;
+        if (e.key === "Escape") closeReader();
+        if (S.acc.step && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
+          RD.i += e.key === "ArrowRight" ? 1 : -1;
+          drawReader();
+          $("#rd").scrollTop = 0;
+        }
+      });
+      const cleanMd = (t) =>
+        t
+          .replace(/^[\s\S]*?Markdown Content:\s*/, "")
+          .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+          .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      function htmlText(h) {
+        const d = new DOMParser().parseFromString(h, "text/html");
+        d.querySelectorAll(
+          "script,style,nav,header,footer,aside,form,iframe,noscript,svg,button,[aria-hidden=true]",
+        ).forEach((x) => x.remove());
+        const root = d.querySelector("article") || d.querySelector("main") || d.body;
+        if (!root) return "";
+        return [...root.querySelectorAll("h1,h2,h3,h4,p,li")]
+          .map((x) => {
+            const t = (x.textContent || "").replace(/\s+/g, " ").trim();
+            return /^H/.test(x.tagName) ? "## " + t : t.length > 25 ? t : "";
+          })
+          .filter(Boolean)
+          .join("\n\n");
+      }
+      const jinaKey = () => {
+        try {
+          return localStorage.getItem("jina_key") || "";
+        } catch (e) {
+          return "";
+        }
+      };
+      async function fetchPage(u, full) {
+        if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+        const codes = [],
+          jk = jinaKey();
+        const gd = u.match(/docs\.google\.com\/(document|spreadsheets|presentation)\/d\/([\w-]+)/);
+        if (gd)
+          u =
+            "https://docs.google.com/" +
+            gd[1] +
+            "/d/" +
+            gd[2] +
+            "/export?format=" +
+            (gd[1] === "spreadsheets" ? "csv" : "txt");
+        const tries = [
+          ...(WORKER_URL && !jk
+            ? [[WORKER_URL.replace(/\/$/, "") + "/read?url=" + encodeURIComponent(u), "w"]]
+            : []),
+          ["https://r.jina.ai/" + u, "md"],
+          ["https://api.allorigins.win/raw?url=" + encodeURIComponent(u), "html"],
+          ["https://corsproxy.io/?url=" + encodeURIComponent(u), "html"],
+        ];
+        for (const [url, kind] of tries) {
+          try {
+            let r;
+            if (kind === "md") {
+              const h = { Accept: "text/plain" };
+              if (jk) h.Authorization = "Bearer " + jk;
+              try {
+                r = await fetch(url, { headers: h });
+              } catch (e) {
+                if (!jk) throw e;
+                r = await fetch(url, { headers: { Accept: "text/plain" } });
+              }
+            } else r = await fetch(url);
+            if (!r.ok) {
+              codes.push(r.status);
+              continue;
+            }
+            const raw = await r.text();
+            const em =
+              kind !== "html"
+                ? raw.slice(0, 800).match(/Target URL returned error (\d{3})/i)
+                : null;
+            if (em) {
+              codes.push(em[1]);
+              continue;
+            }
+            const t = kind === "md" || kind === "w" ? cleanMd(raw) : htmlText(raw);
+            if (t.length >= 200) return t.slice(0, full ? 80000 : 14000);
+            codes.push("no text");
+          } catch (e) {
+            codes.push("blocked");
+          }
+        }
+        throw new Error(
+          "Could not load that page (tried 3 readers: " +
+            codes.join(", ") +
+            "). Many sites block automated readers, such as paywalls, logins, Google Docs and social media. Open the page, select all, copy, and paste the text in the box below.",
+        );
+      }
+      function saveArt(out, url) {
+        const m = out.match(/^#\s+(.+)$/m),
+          f = out.split("\n").find((l) => l.trim());
+        (S.articles = S.articles || []).unshift({
+          id: uid(),
+          title: (m ? m[1] : f || url || "Pasted text").replace(/^#+\s*/, "").slice(0, 80),
+          md: out,
+          date: Date.now(),
+        });
+        S.articles = S.articles.slice(0, 20);
+        save();
+      }
+      function declutter(t) {
+        const J =
+            /^(skip to (main )?content|menu|search|sign ?(in|up)|log ?in|subscribe|share( this)?|tweet|accept( all)?( cookies)?|cookies?\b|advertisement|sponsored( content)?|related (articles|posts|stories)|read more|follow us|newsletter|back to top|click here|privacy policy|terms of (use|service))\b/i,
+          seen = new Set(),
+          out = [];
+        for (const L of String(t).replace(/\r/g, "").split("\n")) {
+          const x = L.trim();
+          if (x && J.test(x) && x.length < 60) continue;
+          if (x && !/[A-Za-z0-9]/.test(x)) continue;
+          if (x && x.length < 40 && seen.has(x) && !/^#/.test(x)) continue;
+          if (x) seen.add(x);
+          out.push(L);
+        }
+        return out
+          .join("\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+      /* ============================================================
+         READER AI ASSISTANT
+         ============================================================ */
+      document.addEventListener("selectionchange", () => {
+        const g = getSelection(),
+          t = String(g).trim();
+        if (t && g.anchorNode && $("#rd").contains(g.anchorNode)) RD.sel = t.slice(0, 300);
+      });
+      function toggleAI() {
+        $("#rai").classList.toggle("hide", !RD.ai);
+        $("#rd").classList.toggle("ai", !!RD.ai);
+        if (RD.ai) buildAI();
+      }
+      function buildAI() {
+        $("#rai").innerHTML =
+          `<div class="row"><b>🤖 Ask about this article</b><button class="btn" data-ra="x" style="margin-left:auto" aria-label="Close">✕</button></div><div class="row"><button class="btn" data-ra="sum">Summarize</button><button class="btn" data-ra="eli">Explain simply</button><button class="btn" data-ra="def">Define selected text</button><button class="btn" data-ra="quiz">Quiz me</button><button class="btn" data-ra="fc">Make flashcards</button></div><div id="raLog" style="overflow:auto;flex:1;min-height:70px"></div><div class="row"><input id="raIn" class="grow" placeholder="Ask a question…" autocomplete="off"><button class="btn pri" data-ra="send">Send</button></div>`;
+        logAI();
+      }
+      function logAI() {
+        const l = $("#raLog");
+        if (!l) return;
+        l.innerHTML =
+          (RD.chat || [])
+            .map((m) =>
+              m.r === "u"
+                ? `<p><b>You:</b> ${esc(m.t)}</p>`
+                : `<div class="md">${md(m.t || "…")}</div>`,
+            )
+            .join("") ||
+          '<p class="mut">Ask anything, or tap a quick button. Highlight text in the article first to ask about it.</p>';
+        l.scrollTop = l.scrollHeight;
+      }
+      async function askAI(q) {
+        if (RD.busy) return;
+        RD.busy = true;
+        (RD.chat = RD.chat || []).push({ r: "u", t: q }, { r: "a", t: "" });
+        const a = RD.chat[RD.chat.length - 1];
+        logAI();
+        const hist = RD.chat
+          .slice(-8, -2)
+          .map((m) => (m.r === "u" ? "Student: " : "Tutor: ") + m.t)
+          .join("\n");
+        try {
+          a.t = await ask(
+            `You are a patient, friendly study tutor. Use the article below to answer. If the answer is not in the article, say so, then help from general knowledge. Keep answers short and in simple words, using Markdown (bold key terms, short bullets).\n\nARTICLE:\n${RD.md.slice(0, 12000)}\n\n${hist ? "CONVERSATION SO FAR:\n" + hist + "\n\n" : ""}Student: ${q}\nTutor:`,
+            (t) => {
+              a.t = t;
+              logAI();
+            },
+            true,
+          );
+          logAI();
+        } catch (e) {
+          a.t = "Error: " + ((e && e.message) || e);
+          logAI();
+        }
+        RD.busy = false;
+      }
+      async function aiCards() {
+        if (RD.busy) return;
+        RD.busy = true;
+        (RD.chat = RD.chat || []).push(
+          { r: "u", t: "Make flashcards from this article" },
+          { r: "a", t: "Making flashcards…" },
+        );
+        const a = RD.chat[RD.chat.length - 1];
+        logAI();
+        try {
+          const sm = await getSample(),
+            r = await sm.json(
+              'Make 10 to 15 study flashcards from the article. Return ONLY a JSON array of {"q":string,"a":string}. Markdown like **bold** is allowed inside strings.\n\nARTICLE:\n' +
+                RD.md.slice(0, 12000),
+            ),
+            cs = (Array.isArray(r) ? r : [])
+              .filter((x) => x.q && x.a)
+              .map((x) => ({ q: String(x.q), a: String(x.a) }));
+          if (!cs.length) throw new Error("No flashcards came back. Try again.");
+          const m = RD.md.match(/^#\s+(.+)$/m);
+          (S.sets = S.sets || []).unshift({
+            id: uid(),
+            name: (m ? m[1] : "Article cards").slice(0, 32),
+            date: Date.now(),
+            cards: cs,
+          });
+          save();
+          a.t = `Saved **${cs.length} flashcards** to the Cards tab as a new set. Edit them in 🗂 Cards or play them in 🎮 Games.`;
+          logAI();
+        } catch (e) {
+          a.t = "Error: " + ((e && e.message) || e);
+          logAI();
+        }
+        RD.busy = false;
+      }
+      $("#rai").addEventListener("click", (e) => {
+        const k = e.target.dataset.ra;
+        if (!k) return;
+        if (k === "x") {
+          RD.ai = false;
+          toggleAI();
+        }
+        if (k === "sum") askAI("Summarize this article in 5 short bullet points.");
+        if (k === "eli")
+          askAI("Explain the main idea in simple words, like I am 12, with one example.");
+        if (k === "def") {
+          if (!RD.sel) {
+            (RD.chat = RD.chat || []).push({
+              r: "a",
+              t: "Highlight a word or sentence in the article first, then tap this button.",
+            });
+            logAI();
+          } else askAI(`What does “${RD.sel}” mean in this article? Explain it simply.`);
+        }
+        if (k === "quiz")
+          askAI(
+            "Ask me ONE quiz question about this article, then wait for my answer. Do not give the answer yet.",
+          );
+        if (k === "fc") aiCards();
+        if (k === "send") {
+          const i = $("#raIn"),
+            v = i.value.trim();
+          if (v) {
+            i.value = "";
+            askAI(v);
+          }
+        }
+      });
+      $("#rai").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.id === "raIn") {
+          const v = e.target.value.trim();
+          if (v) {
+            e.target.value = "";
+            askAI(v);
+          }
+        }
+      });
+      async function makeArticle() {
+        const st = $("#rs");
+        const url = $("#ru").value.trim();
+        let txt = $("#rt").value.trim();
+        try {
+          if (!txt) {
+            if (!url) {
+              st.textContent = "Paste a link or some text first.";
+              return;
+            }
+            st.textContent = "Loading page…";
+            txt = await fetchPage(url, $("#rl").value === "orig");
+          }
+          RD.chat = [];
+          if ($("#rl").value === "orig") {
+            const o = declutter(txt);
+            RD.md = o;
+            RD.i = 0;
+            openReader();
+            st.textContent = "";
+            saveArt(o, url);
+            return;
+          }
+          st.textContent = "Writing…";
+          RD.md = "";
+          RD.i = 0;
+          openReader();
+          const L = {
+            easy: "Use plain everyday words and short sentences (under 15 words). Explain any hard term in brackets the first time.",
+            vlow: "Use very simple words at about a grade-4 reading level and sentences under 10 words. Explain every hard idea with a short example.",
+            std: "Keep the original vocabulary where possible, but use short, clear sentences and paragraphs.",
+          }[$("#rl").value];
+          const pr = `Turn the web page text below into a distraction-free, dyslexia- and ADHD-friendly study article. Drop ads, menus, cookie notices, comments, sign-up prompts and unrelated links. Keep every important fact accurate and do not invent anything. ${L}\nFormat as Markdown only: "# Title", then "## In short" with 3 bullet points, then sections with "## " headings of 2-6 words, paragraphs of at most 3 sentences, bullets for lists and steps, **bold** only for key terms. End with "## Key terms" (term: meaning) and "## Check yourself" with 3 questions.\n\nPage text:\n${txt}`;
+          const out = await ask(pr, (t) => {
+            RD.md = t;
+            drawReader();
+          });
+          RD.md = out;
+          drawReader();
+          st.textContent = "";
+          saveArt(out, url);
+        } catch (e) {
+          closeReader();
+          st.textContent = "Error: " + ((e && e.message) || e);
+        }
+      }
+      /* ============================================================
+         SETTINGS
+         ============================================================ */
+      const hasG = () => {
+        try {
+          if (localStorage.getItem("gemini_key")) return true;
+        } catch (e) {}
+        return !!MEMKEY;
+      };
+      function rSettings() {
+        const g = hasG(),
+          j = !!jinaKey();
+        const sw = Object.keys(THEMES)
+          .map((k) => {
+            const t = THEMES[k],
+              c = t.c;
+            return `<button class="btn ${S.theme === k ? "pri" : ""}" data-th="${k}" style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:20px;border:2px solid #888;background:linear-gradient(90deg,${c ? c[0] : "#f6f5f1"} 55%,${c ? c[5] : "#4f46e5"} 55%)"></span>${t.n}</button>`;
+          })
+          .join("");
+        $("#v-settings").innerHTML =
+          `<div class="card"><h2>👋 Walkthrough</h2><p class="mut">A quick tour of every section and tool.</p><button class="btn pri" data-tut="1">Replay the walkthrough</button></div><div class="card"><h2>Theme</h2><div class="row">${sw}</div>
+ <div class="row"><label>Light / dark <select id="smode"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label>Accent color <input type="color" id="sacc" value="${S.accent || "#4f46e5"}"></label><button class="btn" data-ra="1">Reset accent</button></div>
+ <p class="mut">Light/dark applies to the Regular theme. Anything you choose in the Focus tab (like high contrast) always takes priority so reading settings stay readable.</p></div>
+ <div class="card"><h2>ℹ️ About</h2><p>This website was made by <b>DevPancake</b> in 2026 using AI.</p><p>Find more of my projects at <a href="https://devpancake.com" target="_blank" rel="noopener noreferrer">devpancake.com</a>.</p></div><div class="card"><h2>Get your own Gemini key (free)</h2><ol><li>Go to <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> and sign in with a Google account.</li><li>Click <b>Get API key</b>, then <b>Create API key</b>.</li><li>Copy the key and paste it below. No payment details are needed for the free tier.</li></ol>
+ <div class="row"><input id="skg" class="grow" autocomplete="off" placeholder="Paste Gemini key"><button class="btn pri" data-sk="g">Save</button><button class="btn" data-sk="gx">Remove</button></div>
+ <p class="mut">${g ? "✓ Your Gemini key is saved in this browser." : WORKER_URL ? "Using the shared server, so no key is needed. Add your own to use your own limits." : "No key yet. The AI features need one."}</p></div>
+ <div class="card"><h2>Get your own Jina key (optional)</h2><ol><li>Go to <a href="https://jina.ai" target="_blank" rel="noopener">jina.ai</a> and open the Reader or API key section (the layout changes sometimes, so look for “API key”).</li><li>Create a free account and copy your key.</li><li>Paste it below. It helps web pages load for the accessible reader.</li></ol>
+ <div class="row"><input id="skj" class="grow" autocomplete="off" placeholder="Paste Jina key"><button class="btn pri" data-sk="j">Save</button><button class="btn" data-sk="jx">Remove</button></div>
+ <p class="mut">${j ? "✓ Your Jina key is saved in this browser." : "No Jina key saved. The reader still tries free methods."} Keys stay in this browser and are only sent to Google or Jina${WORKER_URL ? " (or the shared server)" : ""}.</p></div>
+ <div class="card"><h2>Your data</h2><div class="row"><button class="btn" data-bk2="1">Export backup</button><label class="btn">Import backup<input type="file" id="simp" accept=".json" class="hide"></label><button class="btn" data-er="1">Erase tasks, classes and sets</button></div><p class="mut">Everything is stored only in this browser. Backups don’t include your API keys.</p></div>`;
+        $("#smode").value = S.mode;
+      }
+      $("#v-settings").addEventListener("click", (e) => {
+        const d = e.target.dataset;
+        if (d.th) {
+          S.theme = d.th;
+          applyAcc();
+          save();
+          rSettings();
+        }
+        if (d.ra) {
+          S.accent = "";
+          applyAcc();
+          save();
+          rSettings();
+        }
+        if (d.sk) {
+          const v = (d.sk[0] === "g" ? $("#skg") : $("#skj")).value.trim();
+          if (d.sk === "g") {
+            if (v) {
+              MEMKEY = v;
+              try {
+                localStorage.setItem("gemini_key", v);
+              } catch (x) {}
+            }
+          }
+          if (d.sk === "gx") clearKey();
+          if (d.sk === "j") {
+            if (v)
+              try {
+                localStorage.setItem("jina_key", v);
+              } catch (x) {}
+          }
+          if (d.sk === "jx")
+            try {
+              localStorage.removeItem("jina_key");
+            } catch (x) {}
+          rSettings();
+        }
+        if (d.bk2) {
+          const b = new Blob([JSON.stringify(S)], { type: "application/json" }),
+            a = document.createElement("a");
+          a.href = URL.createObjectURL(b);
+          a.download = "study-hub-backup.json";
+          a.click();
+        }
+        if (d.er) {
+          if (d.sure) {
+            S.tasks = [];
+            S.classes = [];
+            S.sets = [];
+            S.articles = [];
+            save();
+            rSettings();
+          } else {
+            e.target.dataset.sure = "1";
+            e.target.textContent = "Click again to erase";
+          }
+        }
+      });
+      $("#v-settings").addEventListener("input", (e) => {
+        if (e.target.id === "sacc") {
+          S.accent = e.target.value;
+          applyAcc();
+          save();
+        }
+      });
+      $("#v-settings").addEventListener("change", (e) => {
+        if (e.target.id === "smode") {
+          S.mode = e.target.value;
+          applyAcc();
+          save();
+        }
+        if (e.target.id === "simp" && e.target.files[0]) {
+          const f = new FileReader();
+          f.onload = () => {
+            try {
+              Object.assign(S, JSON.parse(f.result));
+              save();
+              applyAcc();
+              rSettings();
+            } catch (x) {
+              alert("That file is not a valid backup.");
+            }
+          };
+          f.readAsText(e.target.files[0]);
+        }
+      });
+      /* ============================================================
+         GAMES
+         ============================================================ */
+      const FACTS = [
+        "Honey can last for thousands of years. Archaeologists have found edible honey in ancient Egyptian tombs.",
+        "Octopuses have three hearts and blue blood.",
+        "Botanically, bananas are berries but strawberries are not.",
+        "A day on Venus is longer than its year.",
+        "Sharks are older than trees. They have existed for over 400 million years.",
+        "Wombat droppings are cube-shaped, which stops them rolling away.",
+        "The Eiffel Tower can grow about 15 cm taller in summer because heat expands the metal.",
+        "Your brain uses about 20% of your body’s energy, even though it is only about 2% of your weight.",
+        "Lightning can be about five times hotter than the surface of the Sun.",
+        "The Anglo-Zanzibar War of 1896 lasted less than an hour, the shortest war on record.",
+        "Stretched out, the DNA in a single human cell would be around two meters long.",
+        "Study tip: short sessions spread over several days beat one long cram session.",
+        "Study tip: explaining an idea to someone else is one of the best ways to find what you do not know yet.",
+        "Sleep helps your brain store what you learned that day, so an all-nighter can backfire.",
+        "Water covers about 71% of Earth’s surface.",
+        "Sunlight takes about 8 minutes and 20 seconds to reach Earth.",
+        "A group of flamingos is called a flamboyance.",
+        "Oxford University was teaching before the Aztec Empire existed.",
+        "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.",
+        "Pineapples take roughly two years to grow.",
+      ];
+      const G = { t: null, bt: null, click: null };
+      const shuf = (a) => {
+        a = a.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = (Math.random() * (i + 1)) | 0;
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      const plain = (t) => String(t).replace(/[*_`~#]/g, "");
+      const gcards = () => {
+        const L = S.sets || [],
+          x = L.find((x) => x.id === S.gset) || L[0];
+        return x
+          ? { name: x.name, cards: x.cards.filter((c) => c.q && c.a) }
+          : { name: "", cards: [] };
+      };
+      const gMsg = (m) => {
+        $("#gb").innerHTML = '<p class="mut">' + esc(m) + "</p>";
+      };
+      function gStop() {
+        clearInterval(G.t);
+        clearInterval(G.bt);
+        G.t = G.bt = null;
+        G.click = null;
+      }
+      function rGames() {
+        gStop();
+        const cards = gcards().cards,
+          xp = S.xp || 0,
+          lv = Math.floor(xp / 100) + 1,
+          fact = FACTS[Math.floor(Date.now() / 864e5) % FACTS.length],
+          B = S.best || (S.best = {}),
+          L = S.sets || [];
+        $("#v-games").innerHTML = `<div class="card" id="xpc">${xpHTML()}</div>
+ <div class="card"><h2>💡 Fact of the day</h2><p id="fd">${esc(fact)}</p><div class="row"><button class="btn" id="fa">Surprise me (AI)</button><span class="mut" id="fs2"></span></div></div>
+ <div class="card"><h2>Review games</h2>${L.length ? `<div class="row"><label>Card set <select id="gsel">${L.map((x) => `<option value="${x.id}" ${x.id === (L.find((y) => y.id === S.gset) || L[0]).id ? "selected" : ""}>${esc(x.name)} (${x.cards.filter((c) => c.q && c.a).length})</option>`).join("")}</select></label></div><div class="row"><button class="btn pri" data-g="match">🧩 Match up</button><button class="btn pri" data-g="blitz">⚡ 60-second blitz</button><button class="btn pri" data-g="scr">🔤 Word scramble</button></div><p class="mut">Best: match ${B.match ? B.match + " moves" : "–"} · blitz ${B.blitz == null ? "–" : B.blitz} · scramble ${B.scr == null ? "–" : B.scr}</p>` : '<p class="mut">Make a flashcard set first (AI Tutor or Cards tab) and your games will use it.</p>'}<div id="gb"></div></div>
+ <div class="card"><h2>🌐 Play with friends (online)</h2><p class="mut">Free, no account. One person hosts and shares a short code, and up to 3 friends join from their own devices. The host’s selected flashcard set is used for the questions.</p><div id="mp"></div></div>
+ <div class="card"><h2>🌬 Brain break</h2><p class="mut">Box breathing: in, hold, out, hold, four seconds each.</p><button class="btn" data-g="breath">Start</button><div id="gbr"></div></div>`;
+        mpRender();
+      }
+      function gMatch() {
+        const { cards } = gcards();
+        if (cards.length < 2) return gMsg("This set needs at least 2 cards.");
+        const pick = shuf(cards).slice(0, 6),
+          tiles = shuf(
+            pick.flatMap((c, i) => [
+              { i, t: c.q, k: "q" },
+              { i, t: c.a, k: "a" },
+            ]),
+          );
+        let sel = null,
+          moves = 0,
+          left = pick.length,
+          lock = false,
+          fbm = "";
+        const t0 = Date.now();
+        const draw = () => {
+          $("#gb").innerHTML =
+            `<div class="row"><b>Match each term with its answer</b><span class="mut">Moves: ${moves}</span>${fbm}</div><div class="grid">${tiles.map((x, n) => `<button class="tile ${x.done ? "ok" : ""} ${sel === n ? "sel" : ""}" data-n="${n}">${inl(x.t)}</button>`).join("")}</div>`;
+        };
+        draw();
+        G.click = (e) => {
+          const me = G.click;
+          if (lock) return;
+          const b = e.target.closest("[data-n]");
+          if (!b) return;
+          const i = +b.dataset.n,
+            x = tiles[i];
+          if (x.done) return;
+          if (sel === null) {
+            sel = i;
+            draw();
+            return;
+          }
+          if (sel === i) {
+            sel = null;
+            draw();
+            return;
+          }
+          const s0 = sel,
+            y = tiles[s0];
+          moves++;
+          sel = null;
+          if (y.i === x.i && y.k !== x.k) {
+            x.done = y.done = true;
+            left--;
+            sfx(true);
+            fbm = '<span class="fb ok">✅ Match!</span>';
+            draw();
+            if (!left) {
+              const B = S.best || (S.best = {});
+              if (!B.match || moves < B.match) B.match = moves;
+              addXP(15, "Match up");
+              stat("games");
+              $("#gb").innerHTML =
+                `<div class="card"><h2>🎉 Done in ${moves} moves (${Math.round((Date.now() - t0) / 1000)}s)</h2><p><b>⭐ +15 XP earned!</b></p><button class="btn pri" data-g="match">Play again</button></div>`;
+            }
+          } else {
+            sfx(false);
+            lock = true;
+            const els = $("#gb").querySelectorAll(".tile");
+            els[i].classList.add("no", "bad");
+            els[s0].classList.add("no", "bad");
+            $("#gb .row").insertAdjacentHTML(
+              "beforeend",
+              '<span class="fb no">❌ Not a match</span>',
+            );
+            setTimeout(() => {
+              lock = false;
+              fbm = "";
+              if (G.click === me) draw();
+            }, 800);
+          }
+        };
+      }
+      function gBlitz() {
+        const { cards } = gcards();
+        if (cards.length < 2) return gMsg("This set needs at least 2 cards.");
+        let score = 0,
+          streak = 0,
+          left = 60,
+          cur,
+          fb = false;
+        const next = () => {
+          const c = cards[(Math.random() * cards.length) | 0],
+            w = shuf(cards.filter((x) => x.a !== c.a)).slice(0, 3);
+          cur = { c, opts: shuf([c.a, ...w.map((x) => x.a)]) };
+        };
+        const draw = () => {
+          $("#gb").innerHTML =
+            `<div class="row"><b>⏱ <span id="gt">${left}</span>s</b><span class="mut">Score ${score} · Streak ${streak} · a miss costs 3 seconds</span></div><div class="card"><b>${inl(cur.c.q)}</b></div>${cur.opts.map((o, i) => `<button class="btn opt" data-o="${i}">${inl(o)}</button>`).join("")}`;
+        };
+        const end = () => {
+          gStop();
+          const B = S.best || (S.best = {});
+          if (B.blitz == null || score > B.blitz) B.blitz = score;
+          const xg = Math.min(40, score * 2);
+          addXP(xg, "Blitz");
+          stat("games");
+          $("#gb").innerHTML =
+            `<div class="card"><h2>⚡ Score: ${score}</h2><p><b>⭐ +${xg} XP earned!</b></p><p class="mut">Best: ${B.blitz}</p><button class="btn pri" data-g="blitz">Play again</button></div>`;
+        };
+        next();
+        draw();
+        G.t = setInterval(() => {
+          if (!fb) left--;
+          const g = $("#gt");
+          if (g) g.textContent = left;
+          if (left <= 0) end();
+        }, 1000);
+        G.click = (e) => {
+          if (fb) return;
+          const b = e.target.closest("[data-o]");
+          if (!b) return;
+          const ok = cur.opts[+b.dataset.o] === cur.c.a,
+            tk = G.t;
+          fb = true;
+          sfx(ok);
+          if (ok) {
+            score++;
+            streak++;
+          } else {
+            streak = 0;
+            left = Math.max(0, left - 3);
+          }
+          document.querySelectorAll("#gb .opt").forEach((x) => {
+            x.disabled = true;
+            if (cur.opts[+x.dataset.o] === cur.c.a) x.classList.add("good");
+          });
+          if (!ok) b.classList.add("bad");
+          $("#gb").insertAdjacentHTML(
+            "beforeend",
+            `<div class="fb ${ok ? "ok" : "no"}">${ok ? "✅ Correct! +1" : "❌ Not quite · −3 seconds"}</div>`,
+          );
+          setTimeout(
+            () => {
+              if (G.t !== tk) return;
+              fb = false;
+              if (left <= 0) return end();
+              next();
+              draw();
+            },
+            ok ? 550 : 1100,
+          );
+        };
+      }
+      function gScr() {
+        const pool = gcards().cards.filter((c) => {
+          const a = plain(c.a).trim();
+          return a.length >= 3 && a.length <= 24;
+        });
+        if (!pool.length)
+          return gMsg("Word scramble needs cards with short answers (3 to 24 letters).");
+        const order = shuf(pool).slice(0, 8),
+          R = order.length;
+        let n = 0,
+          score = 0,
+          cur,
+          hint = false,
+          lock = false;
+        const scr = (w) => {
+          let b = w,
+            k = 0;
+          if (w.length > 2)
+            do {
+              b = shuf(w.split("")).join("");
+            } while (b === w && ++k < 8);
+          return b;
+        };
+        const start = () => {
+          cur = order[n];
+          cur.ans = plain(cur.a).trim();
+          cur.s = cur.ans.split(" ").map(scr).join("  ").toUpperCase();
+          hint = false;
+          draw();
+        };
+        const draw = (m = "") => {
+          $("#gb").innerHTML =
+            `<div class="row"><b>Round ${n + 1}/${R}</b><span class="mut">Score ${score}</span></div><div class="card"><p class="mut">${inl(cur.q)}</p><p style="font-size:1.6em;letter-spacing:.15em;margin:6px 0"><b>${esc(cur.s)}</b></p>${hint ? `<p class="mut">Starts with “${esc(cur.ans[0].toUpperCase())}” · ${cur.ans.length} characters</p>` : ""}<div class="row"><input id="gi" class="grow" autocomplete="off" placeholder="Unscramble it"><button class="btn pri" data-sc="ok">Check</button><button class="btn" data-sc="hint">Hint</button><button class="btn" data-sc="skip">Skip</button></div><p class="mut">${m}</p></div>`;
+          const i = $("#gi");
+          if (i) i.focus();
+        };
+        const adv = () => {
+          n++;
+          if (n >= R) {
+            const B = S.best || (S.best = {});
+            if (B.scr == null || score > B.scr) B.scr = score;
+            const xg = Math.min(30, score * 4);
+            addXP(xg, "Scramble");
+            stat("games");
+            G.click = null;
+            $("#gb").innerHTML =
+              `<div class="card"><h2>🔤 Score: ${score}/${R}</h2><p><b>⭐ +${xg} XP earned!</b></p><p class="mut">Best: ${B.scr}</p><button class="btn pri" data-g="scr">Play again</button></div>`;
+          } else start();
+        };
+        G.click = (e) => {
+          const k = e.target.dataset.sc;
+          if (!k) return;
+          if (k === "hint") {
+            hint = true;
+            draw();
+          }
+          if (k === "skip") adv();
+          if (k === "ok") {
+            if (lock) return;
+            const i = $("#gi"),
+              v = (i.value || "").trim().toLowerCase();
+            if (v === cur.ans.toLowerCase()) {
+              sfx(true);
+              lock = true;
+              score++;
+              document.querySelectorAll("#gb .fb").forEach((x) => x.remove());
+              i.classList.add("goodin");
+              i.disabled = true;
+              $("#gb").insertAdjacentHTML("beforeend", '<div class="fb ok">✅ Correct!</div>');
+              const tk = n;
+              setTimeout(() => {
+                lock = false;
+                if (G.click && n === tk) adv();
+              }, 850);
+            } else {
+              sfx(false);
+              draw('<span class="fb no">❌ Not quite. Try again, use a hint, or skip.</span>');
+              const j = $("#gi");
+              if (j) {
+                j.value = i.value;
+                j.classList.add("badin");
+              }
+            }
+          }
+        };
+        start();
+      }
+      function gBreath() {
+        clearInterval(G.bt);
+        const P = ["Breathe in", "Hold", "Breathe out", "Hold"];
+        let i = 0;
+        $("#gbr").innerHTML = '<div class="breath" id="bt">Breathe in</div>';
+        G.bt = setInterval(() => {
+          i = (i + 1) % 4;
+          const b = $("#bt");
+          if (b) b.textContent = P[i];
+        }, 4000);
+      }
+      $("#v-games").addEventListener("click", async (e) => {
+        const d = e.target.dataset;
+        if (G.click) G.click(e);
+        if (d.g) {
+          if (d.g !== "breath") {
+            clearInterval(G.t);
+            G.click = null;
+          }
+          ({ match: gMatch, blitz: gBlitz, scr: gScr, breath: gBreath })[d.g]();
+        }
+        if (e.target.id === "fa") {
+          const o = $("#fs2");
+          o.textContent = "Thinking…";
+          try {
+            await ask(
+              `Share one surprising, true, kid-safe fact related to: ${gcards().name || "science, history or nature"}. Two sentences at most. No preamble.`,
+              (t) => {
+                $("#fd").innerHTML = inl(t);
+              },
+              true,
+            );
+            o.textContent = "AI facts can be wrong, so double-check.";
+          } catch (err) {
+            o.textContent = "Error: " + ((err && err.message) || err);
+          }
+        }
+      });
+      $("#v-games").addEventListener("change", (e) => {
+        if (e.target.id === "gsel") {
+          S.gset = e.target.value;
+          save();
+          rGames();
+        }
+      });
+      $("#v-games").addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && e.target.id === "gi") {
+          const b = document.querySelector('[data-sc="ok"]');
+          if (b) b.click();
+        }
+      });
+      /* ============================================================
+         NOTEBOOK
+         ============================================================ */
+      let NB = null,
+        NBP = false,
+        NBQ = "",
+        nbT = null,
+        NBR = null,
+        NBBUSY = false,
+        ndSure = false;
+      const nbCur = () => (S.notebooks || []).find((n) => n.id === NB),
+        wc = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+      const NT = {
+        clean:
+          "Clean up and organize these notes: fix spelling and grammar, add ## headings and bullet points, and bold key terms. Keep all the information and do not invent facts.",
+        sum: "Summarize these notes as 5 to 8 short bullet points.",
+        terms: "List the key terms from these notes, each with a one-line definition, as bullets.",
+        exp: "Expand these notes with clear explanations and a short example for each main idea. Keep the same structure.",
+        cont: "Continue these notes naturally with the next logical points, in the same style. Return only the new text.",
+        gram: "Fix spelling and grammar only. Keep the wording, structure and formatting.",
+        explain: "Explain this in simple words, like I am 12, with one example.",
+        cardnotes:
+          "Turn these flashcards into well-organized study notes: group related cards under ## headings, use bullet points, bold key terms, and add a one-line takeaway per section. Do not invent facts.",
+      };
+      function nList() {
+        const q = NBQ.toLowerCase(),
+          L = (S.notebooks || [])
+            .filter((x) => !q || (x.title + " " + x.body).toLowerCase().includes(q))
+            .sort((a, b) => b.updated - a.updated);
+        $("#nlist").innerHTML =
+          L.map((x) => {
+            const c = cls(x.classId);
+            return `<div class="task" style="--c:${c.color};cursor:pointer" data-open="${x.id}"><div class="t"><b>${esc(x.title || "Untitled")}</b><div class="mut">${esc(plain(x.body).replace(/\s+/g, " ").slice(0, 90)) || "Empty"}</div></div><span class="chip" style="--c:${c.color}">${esc(c.name)}</span><span class="mut">${new Date(x.updated).toLocaleDateString()}</span></div>`;
+          }).join("") ||
+          `<p class="mut">${(S.notebooks || []).length ? "No matches." : "No notebooks yet. Create one to start taking notes."}</p>`;
+      }
+      function rNotes() {
+        const n = nbCur();
+        NBR = null;
+        ndSure = false;
+        if (!n) {
+          NB = null;
+          $("#v-notes").innerHTML =
+            `<div class="card"><div class="row"><h2 style="margin:0">📓 Notebooks</h2><button class="btn pri" id="nnew" style="margin-left:auto">+ New notebook</button></div><div class="row"><input id="nq" class="grow" placeholder="Search your notebooks" value="${esc(NBQ)}"></div></div><div id="nlist"></div>`;
+          nList();
+          return;
+        }
+        const chip = (k, l) => `<button class="btn" data-na="${k}">${l}</button>`;
+        $("#v-notes").innerHTML =
+          `<div class="card"><div class="row"><button class="btn" id="nback">← All notebooks</button><span class="mut" id="nst" style="margin-left:auto">Saved ✓</span><button class="btn" id="nexp">Export</button><button class="btn" id="ndel">Delete</button></div>
+ <div class="row"><input id="nti" class="grow" placeholder="Notebook title" value="${esc(n.title)}"><select id="ncl"><option value="">General</option>${S.classes.map((c) => `<option value="${c.id}" ${n.classId === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div></div>
+ <div class="nbgrid"><div class="card"><div class="row"><button class="btn" data-f="b" aria-label="Bold"><b>B</b></button><button class="btn" data-f="i" aria-label="Italic"><i>I</i></button><button class="btn" data-f="u" aria-label="Underline"><u>U</u></button><button class="btn" data-f="h">H</button><button class="btn" data-f="l">• List</button>${n.undo != null ? '<button class="btn" id="nundo">↶ Undo AI change</button>' : ""}<button class="btn ${NBP ? "pri" : ""}" id="npv" style="margin-left:auto">${NBP ? "Edit" : "Preview"}</button></div>
+ ${NBP ? `<div class="md" style="min-height:45vh">${md(n.body) || '<p class="mut">Nothing yet.</p>'}</div>` : `<textarea id="nbd" style="min-height:45vh" placeholder="Start typing… use **bold**, *italic*, ## headings and - bullets.">${esc(n.body)}</textarea>`}<div class="mut" id="nwc">${wc(n.body)} words</div></div>
+ <div class="card"><h2>🤖 Notes assistant</h2><p class="mut">Select text to work on just that part, or select nothing to use the whole note.</p><div class="row">${chip("clean", "✨ Clean up")}${chip("sum", "📄 Summarize")}${chip("terms", "🔑 Key terms")}${chip("exp", "➕ Expand")}${chip("cont", "✍ Continue")}${chip("gram", "✅ Fix grammar")}${chip("explain", "🧒 Explain")}${chip("cards", "🃏 Flashcards")}</div>
+ ${(S.sets || []).length ? `<div class="row"><label>Flashcards: <select id="nset"><option value="">None</option>${S.sets.map((x) => `<option value="${x.id}" ${x.id === NBSET ? "selected" : ""}>${esc(x.name)} (${x.cards.length})</option>`).join("")}</select></label>${chip("cardnotes", "🗒 Notes from cards")}${chip("cardlist", "📥 Insert cards")}</div><p class="mut">Pick a set and the assistant can use it for any request, turn it into notes, or add the cards to this note.</p>` : ""}<div class="row"><input id="nai" class="grow" placeholder="Ask about your notes…" autocomplete="off"><button class="btn pri" id="nask">Ask</button></div><div id="nout"></div></div></div>`;
+      }
+      const nbSave = () => {
+        const n = nbCur();
+        if (!n) return;
+        n.updated = Date.now();
+        const s = $("#nst");
+        if (s) s.textContent = "Saving…";
+        clearTimeout(nbT);
+        nbT = setTimeout(() => {
+          save();
+          const s = $("#nst");
+          if (s) s.textContent = "Saved ✓";
+        }, 400);
+      };
+      function nbWrap(k) {
+        const ta = $("#nbd");
+        if (!ta) return;
+        const s0 = ta.selectionStart,
+          e0 = ta.selectionEnd,
+          v = ta.value,
+          sel = v.slice(s0, e0);
+        let ins,
+          a = s0,
+          b = e0;
+        if (k === "b") ins = "**" + (sel || "bold") + "**";
+        else if (k === "i") ins = "*" + (sel || "italic") + "*";
+        else if (k === "u") ins = "__" + (sel || "underline") + "__";
+        else {
+          a = b = v.lastIndexOf("\n", s0 - 1) + 1;
+          ins = k === "h" ? "## " : "- ";
+        }
+        ta.value = v.slice(0, a) + ins + v.slice(b);
+        const p = a + ins.length;
+        ta.focus();
+        ta.setSelectionRange(p, p);
+        ta.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      async function nbAI(kind, q) {
+        const n = nbCur(),
+          ta = $("#nbd"),
+          out = $("#nout");
+        if (!n || NBBUSY) return;
+        let a = 0,
+          b = n.body.length;
+        if (ta && ta.selectionEnd > ta.selectionStart) {
+          a = ta.selectionStart;
+          b = ta.selectionEnd;
+        }
+        const sid = ($("#nset") || {}).value || "",
+          cTxt = sid ? setText(sid) : "",
+          ctx =
+            cTxt && kind !== "cardnotes"
+              ? "\n\nRELATED FLASHCARDS (use if helpful):\n" + cTxt.slice(0, 6000)
+              : "";
+        if (kind === "cardlist") {
+          if (!cTxt) {
+            out.innerHTML = '<p class="mut">Pick a flashcard set first.</p>';
+            return;
+          }
+          const st = S.sets.find((x) => x.id === sid);
+          n.undo = n.body;
+          n.body =
+            n.body.replace(/\s+$/, "") +
+            (n.body.trim() ? "\n\n" : "") +
+            "## " +
+            st.name +
+            "\n" +
+            st.cards
+              .filter((c) => c.q && c.a)
+              .map((c) => "- **" + plain(c.q) + "** — " + plain(c.a))
+              .join("\n") +
+            "\n";
+          n.updated = Date.now();
+          save();
+          rNotes();
+          return;
+        }
+        if (kind === "cardnotes" && !cTxt) {
+          out.innerHTML = '<p class="mut">Pick a flashcard set first.</p>';
+          return;
+        }
+        const text = kind === "cardnotes" ? cTxt : n.body.slice(a, b).trim();
+        if (!text) {
+          out.innerHTML = '<p class="mut">Write something first, then I can help.</p>';
+          return;
+        }
+        NBBUSY = true;
+        NBR = { kind, a, b, orig: n.body, text: "" };
+        out.innerHTML = '<div class="card"><div class="md" id="nres">Thinking…</div></div>';
+        try {
+          if (kind === "cards") {
+            const sm = await getSample(),
+              r = await sm.json(
+                'Make 8 to 12 study flashcards from these notes. Return ONLY a JSON array of {"q":string,"a":string}. Markdown like **bold** is allowed inside strings.\n\nNOTES:\n' +
+                  text.slice(0, 12000),
+              ),
+              cs = (Array.isArray(r) ? r : [])
+                .filter((x) => x.q && x.a)
+                .map((x) => ({ q: String(x.q), a: String(x.a) }));
+            if (!cs.length) throw new Error("No flashcards came back. Try again.");
+            (S.sets = S.sets || []).unshift({
+              id: uid(),
+              name: (n.title || "Notebook cards").slice(0, 32),
+              date: Date.now(),
+              cards: cs,
+            });
+            save();
+            NBR = null;
+            out.innerHTML = `<div class="card">Saved <b>${cs.length} flashcards</b> to the Cards tab. Play them in 🎮 Games or study them in 🗂 Cards.</div>`;
+          } else {
+            const pr =
+              kind === "ask"
+                ? `You are a helpful study assistant. Answer the student's question using their notes. Be concise, use Markdown, and say so if the notes do not cover it.\n\nNOTES (${n.title || "Untitled"}):\n${text.slice(0, 12000)}\n\nQuestion: ${q}${ctx}`
+                : `You are a careful note-taking assistant. ${NT[kind]} Return only the result in Markdown, with no preamble.\n\nNOTE TITLE: ${n.title || "Untitled"}\nTEXT:\n${text.slice(0, 12000)}${ctx}`;
+            const r = await ask(
+              pr,
+              (t) => {
+                NBR.text = t;
+                const e = $("#nres");
+                if (e) e.innerHTML = md(t);
+              },
+              true,
+            );
+            NBR.text = r;
+            const rep = ["clean", "gram", "exp"].includes(kind);
+            out.innerHTML = `<div class="card"><div class="md" id="nres">${md(r)}</div><div class="row">${rep ? `<button class="btn pri" data-nr="rep">${a || b < n.body.length ? "Replace selection" : "Replace note"}</button>` : ""}<button class="btn ${rep ? "" : "pri"}" data-nr="add">Insert at end</button><button class="btn" data-nr="copy">Copy</button><button class="btn" data-nr="x">Dismiss</button></div></div>`;
+          }
+        } catch (e) {
+          out.innerHTML =
+            '<p class="mut">Sorry, I hit a snag: ' + esc((e && e.message) || e) + "</p>";
+        }
+        NBBUSY = false;
+      }
+      $("#v-notes").addEventListener("click", (e) => {
+        const d = e.target.dataset,
+          id = e.target.id,
+          n = nbCur();
+        if (id === "nnew") {
+          const t = Date.now(),
+            x = { id: uid(), title: "", body: "", classId: "", created: t, updated: t };
+          (S.notebooks = S.notebooks || []).unshift(x);
+          NB = x.id;
+          NBP = false;
+          save();
+          rNotes();
+          $("#nti").focus();
+        }
+        if (d.open) {
+          NB = d.open;
+          NBP = false;
+          rNotes();
+        }
+        if (id === "nback") {
+          NB = null;
+          rNotes();
+        }
+        if (id === "ndel" && n) {
+          if (ndSure) {
+            S.notebooks = S.notebooks.filter((x) => x.id !== n.id);
+            NB = null;
+            save();
+            rNotes();
+          } else {
+            ndSure = true;
+            e.target.textContent = "Click again to delete";
+          }
+        }
+        if (id === "nexp" && n) {
+          const b = new Blob(["# " + (n.title || "Untitled") + "\n\n" + n.body], {
+              type: "text/markdown",
+            }),
+            a = document.createElement("a");
+          a.href = URL.createObjectURL(b);
+          a.download = (n.title || "notebook").replace(/[^\w-]+/g, "_") + ".md";
+          a.click();
+        }
+        if (id === "npv") {
+          NBP = !NBP;
+          rNotes();
+        }
+        if (d.f) nbWrap(d.f);
+        if (id === "nundo" && n && n.undo != null) {
+          n.body = n.undo;
+          n.undo = null;
+          n.updated = Date.now();
+          save();
+          rNotes();
+        }
+        if (d.na) nbAI(d.na);
+        if (id === "nask") {
+          const i = $("#nai"),
+            q = i.value.trim();
+          if (q) {
+            i.value = "";
+            nbAI("ask", q);
+          }
+        }
+        if (d.nr && n && NBR) {
+          const R = NBR,
+            res = R.text.trim();
+          if (d.nr === "x") {
+            $("#nout").innerHTML = "";
+            NBR = null;
+          }
+          if (d.nr === "copy") {
+            try {
+              navigator.clipboard.writeText(res);
+            } catch (x) {}
+            e.target.textContent = "Copied ✓";
+          }
+          if (d.nr === "add") {
+            n.undo = n.body;
+            n.body = n.body.replace(/\s+$/, "") + "\n\n" + res + "\n";
+            n.updated = Date.now();
+            save();
+            rNotes();
+          }
+          if (d.nr === "rep") {
+            n.undo = n.body;
+            n.body =
+              n.body === R.orig
+                ? n.body.slice(0, R.a) + res + n.body.slice(R.b)
+                : n.body.replace(/\s+$/, "") + "\n\n" + res + "\n";
+            n.updated = Date.now();
+            save();
+            rNotes();
+          }
+        }
+      });
+      $("#v-notes").addEventListener("input", (e) => {
+        const n = nbCur(),
+          id = e.target.id;
+        if (id === "nq") {
+          NBQ = e.target.value;
+          nList();
+          return;
+        }
+        if (!n) return;
+        if (id === "nbd") {
+          n.body = e.target.value;
+          if (n.undo != null) {
+            n.undo = null;
+            const u = $("#nundo");
+            if (u) u.remove();
+          }
+          const w = $("#nwc");
+          if (w) w.textContent = wc(n.body) + " words";
+          nbSave();
+        }
+        if (id === "nti") {
+          n.title = e.target.value;
+          nbSave();
+        }
+      });
+      $("#v-notes").addEventListener("change", (e) => {
+        const n = nbCur();
+        if (n && e.target.id === "ncl") {
+          n.classId = e.target.value;
+          n.updated = Date.now();
+          save();
+        }
+      });
+      $("#v-notes").addEventListener("keydown", (e) => {
+        if (e.target.id === "nai" && e.key === "Enter" && !e.isComposing) {
+          e.preventDefault();
+          const q = e.target.value.trim();
+          if (q) {
+            e.target.value = "";
+            nbAI("ask", q);
+          }
+        }
+      });
+      /* ============================================================
+         XP, LONGER ANSWERS, COMBINE SETS, ONLINE MULTIPLAYER
+         ============================================================ */
+      let CMB = new Set(),
+        NBSET = "";
+      const xpHTML = () => {
+        const x = S.xp || 0,
+          lv = Math.floor(x / 100) + 1;
+        return `<div class="row"><b>⭐ Level ${lv}</b><span class="mut">${x % 100}/100 XP to next level · ${x} XP total</span></div><div class="bar"><i style="width:${x % 100}%"></i></div><p class="mut" style="margin:8px 0 0">Earn XP: tasks +5 · focus session +10 · match up +15 · blitz up to +40 · scramble up to +30 · quiz +2 per correct answer · online game +10 (+15 for the win)</p>`;
+      };
+      function xpUI() {
+        const x = S.xp || 0,
+          lv = Math.floor(x / 100) + 1,
+          b = $("#xpb");
+        if (b) b.innerHTML = `⭐ Lv ${lv} · ${x % 100}/100 XP`;
+        const c = $("#xpc");
+        if (c) c.innerHTML = xpHTML();
+      }
+      function addXP(n, why) {
+        if (!(n > 0)) return;
+        const before = Math.floor((S.xp || 0) / 100);
+        S.xp = (S.xp || 0) + n;
+        save();
+        const after = Math.floor(S.xp / 100);
+        xpUI();
+        const t = document.createElement("div");
+        t.className = "xpt";
+        t.textContent =
+          "⭐ +" +
+          n +
+          " XP" +
+          (why ? " · " + why : "") +
+          (after > before ? " · 🎉 Level " + (after + 1) + "!" : "");
+        document.body.append(t);
+        setTimeout(() => t.remove(), 2800);
+      }
+      const wantsLong = (t) =>
+        /\b(more|longer|lengthy|detail(ed|s)?|elaborate|expand|in[- ]depth|thorough|comprehensive|extended)\b|\b\d{3,4}\s*words?\b/i.test(
+          t,
+        );
+      const longHint = (t) => {
+        const m = t.match(/(\d{2,4})\s*words?/i);
+        return (
+          "The student asked for a longer, more detailed answer. " +
+          (m ? "Aim for about " + m[1] + " words." : "Write roughly 400 to 700 words.") +
+          " If they refer to something you already wrote, expand on it instead of starting over. Add explanations, examples and clear structure with headings and bullets."
+        );
+      };
+      const setText = (id) => {
+        const x = (S.sets || []).find((x) => x.id === id);
+        return x
+          ? x.cards
+              .filter((c) => c.q && c.a)
+              .map((c) => "Q: " + plain(c.q) + "\nA: " + plain(c.a))
+              .join("\n\n")
+          : "";
+      };
+      $("#v-notes").addEventListener("change", (e) => {
+        if (e.target.id === "nset") NBSET = e.target.value;
+      });
+      $("#v-cards").addEventListener("change", (e) => {
+        const id = e.target.dataset.cb;
+        if (!id) return;
+        e.target.checked ? CMB.add(id) : CMB.delete(id);
+        const b = $("#cmb");
+        if (b) b.textContent = "Combine selected (" + CMB.size + ")";
+      });
+      $("#v-cards").addEventListener("click", (e) => {
+        if (e.target.id !== "cmb") return;
+        const ids = [...CMB].filter((id) => S.sets.some((x) => x.id === id));
+        if (ids.length < 2) {
+          $("#cmm").textContent = "Tick at least two sets first.";
+          return;
+        }
+        const src = S.sets.filter((x) => ids.includes(x.id)),
+          dd = $("#cmd").checked,
+          keep = $("#cmk").checked;
+        let cards = src.flatMap((x) => x.cards.map((c) => ({ q: c.q, a: c.a })));
+        if (dd) {
+          const seen = new Set();
+          cards = cards.filter((c) => {
+            const k = c.q.trim().toLowerCase();
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+          });
+        }
+        S.sets.unshift({
+          id: uid(),
+          name:
+            $("#cmn").value.trim() ||
+            src
+              .map((x) => x.name)
+              .join(" + ")
+              .slice(0, 40),
+          date: Date.now(),
+          cards,
+        });
+        if (!keep) S.sets = S.sets.filter((x) => !ids.includes(x.id));
+        CMB.clear();
+        stat("combined");
+        rCards();
+      });
+      /* ============================================================
+         ONLINE MULTIPLAYER (free public MQTT relay, works through most firewalls)
+         ============================================================ */
+      const scrWord = (w) => {
+        let b = w,
+          k = 0;
+        if (w.length > 2)
+          do {
+            b = shuf(w.split("")).join("");
+          } while (b === w && ++k < 8);
+        return b;
+      };
+      const MP = {
+        phase: "idle",
+        host: false,
+        solo: false,
+        players: [],
+        client: null,
+        base: "",
+        me: "",
+        code: "",
+        mode: "quiz",
+        lv: "med",
+        deck: [],
+        i: -1,
+        ans: {},
+        q: null,
+        res: null,
+        err: "",
+        setName: "",
+        xp: false,
+        myAns: null,
+        fb: null,
+        open: false,
+        busy: false,
+        botT: [],
+      };
+      let mpTick = null,
+        mpTimer = null,
+        mpNext = null;
+      const norm = (t) =>
+        String(t || "")
+          .trim()
+          .toLowerCase();
+      const BROKERS = [
+        "wss://broker.hivemq.com:8884/mqtt",
+        "wss://broker.emqx.io:8084/mqtt",
+        "wss://test.mosquitto.org:8081",
+      ];
+      function loadMqtt() {
+        const urls = [
+          "https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js",
+          "https://cdn.jsdelivr.net/npm/mqtt@5/dist/mqtt.min.js",
+          "https://unpkg.com/mqtt@5/dist/mqtt.min.js",
+        ];
+        return new Promise((res, rej) => {
+          if (window.mqtt) return res();
+          let i = 0;
+          const next = () => {
+            if (i >= urls.length)
+              return rej(
+                new Error(
+                  "Could not load the multiplayer service. Check your connection or ad blocker.",
+                ),
+              );
+            const sc = document.createElement("script");
+            sc.src = urls[i++];
+            sc.onload = () => (window.mqtt ? res() : next());
+            sc.onerror = next;
+            document.head.append(sc);
+          };
+          next();
+        });
+      }
+      function mqttOpen(url, opts) {
+        return new Promise((res, rej) => {
+          let done = false;
+          const c = window.mqtt.connect(
+            url,
+            Object.assign(
+              {
+                clientId: "shub_" + Math.random().toString(16).slice(2, 10),
+                clean: true,
+                reconnectPeriod: 2500,
+                connectTimeout: 6000,
+                keepalive: 30,
+              },
+              opts || {},
+            ),
+          );
+          const to = setTimeout(() => {
+            if (done) return;
+            done = true;
+            try {
+              c.end(true);
+            } catch (e) {}
+            rej(new Error("timeout"));
+          }, 7000);
+          c.once("connect", () => {
+            if (done) return;
+            done = true;
+            clearTimeout(to);
+            res(c);
+          });
+          c.once("error", (e) => {
+            if (done) return;
+            done = true;
+            clearTimeout(to);
+            try {
+              c.end(true);
+            } catch (x) {}
+            rej(e);
+          });
+        });
+      }
+      const mpPub = (t, m) => {
+        try {
+          MP.client && MP.client.publish(t, JSON.stringify(m));
+        } catch (e) {}
+      };
+      function mpReset(leave) {
+        (MP.botT || []).forEach(clearTimeout);
+        MP.botT = [];
+        clearInterval(mpTick);
+        clearTimeout(mpTimer);
+        clearTimeout(mpNext);
+        try {
+          if (MP.client) {
+            if (leave !== false) {
+              if (MP.host) mpPub(MP.base + "/all", { t: "hostleft" });
+              else mpPub(MP.base + "/host", { t: "left", id: MP.me });
+            }
+            MP.client.end();
+          }
+        } catch (e) {}
+        Object.assign(MP, {
+          phase: "idle",
+          host: false,
+          solo: false,
+          players: [],
+          client: null,
+          base: "",
+          code: "",
+          deck: [],
+          i: -1,
+          ans: {},
+          q: null,
+          res: null,
+          xp: false,
+          myAns: null,
+          fb: null,
+          open: false,
+        });
+      }
+      function mpDeck(mode) {
+        const { cards } = gcards();
+        if (mode === "scr")
+          return shuf(
+            cards.filter((c) => {
+              const a = plain(c.a).trim();
+              return a.length >= 3 && a.length <= 24;
+            }),
+          )
+            .slice(0, 8)
+            .map((c) => {
+              const ans = plain(c.a).trim();
+              return {
+                q: c.q,
+                scr: ans.split(" ").map(scrWord).join("  ").toUpperCase(),
+                ans,
+                ansText: ans,
+              };
+            });
+        return shuf(cards)
+          .slice(0, 8)
+          .map((c) => {
+            const w = shuf(cards.filter((x) => x.a !== c.a)).slice(0, 3),
+              opts = shuf([c.a, ...w.map((x) => x.a)]);
+            return { q: c.q, opts, correct: opts.indexOf(c.a), ansText: c.a };
+          });
+      }
+      const mpBC = (m) => {
+        if (MP.client && MP.host) mpPub(MP.base + "/all", m);
+        mpMsg(m);
+      };
+      const mpLobby = () =>
+        mpBC({ t: "lobby", players: MP.players, mode: MP.mode, setName: MP.setName });
+      const needMsg = (mode) =>
+        "Your selected flashcard set needs at least 2 cards" +
+        (mode === "scr" ? " with short answers (3 to 24 letters)" : "") +
+        ". Pick a set above first.";
+      async function mpHost(mode) {
+        if (MP.busy) return;
+        const name = ($("#mpn").value.trim() || "Host").slice(0, 16);
+        S.pname = name;
+        save();
+        if (mpDeck(mode).length < 2) {
+          MP.err = needMsg(mode);
+          return mpRender();
+        }
+        MP.busy = true;
+        try {
+          MP.err = "Contacting the multiplayer service…";
+          mpRender();
+          try {
+            await loadMqtt();
+          } catch (e) {
+            MP.err = e.message;
+            return mpRender();
+          }
+          const code = Array.from(
+              { length: 5 },
+              () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[(Math.random() * 32) | 0],
+            ).join(""),
+            base = "studyhub-v1/" + code;
+          let c = null,
+            last = "";
+          for (let k = 0; k < BROKERS.length && !c; k++) {
+            MP.err =
+              "Connecting to the multiplayer service (" + (k + 1) + "/" + BROKERS.length + ")…";
+            mpRender();
+            try {
+              c = await mqttOpen(BROKERS[k], {
+                will: {
+                  topic: base + "/all",
+                  payload: JSON.stringify({ t: "hostleft" }),
+                  qos: 0,
+                  retain: false,
+                },
+              });
+            } catch (e) {
+              last = (e && e.message) || "failed";
+            }
+          }
+          if (!c) {
+            MP.err =
+              "Could not reach the free multiplayer service (" +
+              last +
+              "). It may be down, or blocked on this network. Bots mode still works offline.";
+            return mpRender();
+          }
+          c.on("error", () => {});
+          await new Promise((r) => c.subscribe(base + "/host", { qos: 0 }, () => r()));
+          MP.client = c;
+          MP.base = base;
+          MP.mode = mode;
+          MP.host = true;
+          MP.solo = false;
+          MP.me = "host";
+          MP.setName = gcards().name;
+          MP.code = code;
+          MP.err = "";
+          MP.phase = "lobby";
+          MP.players = [{ id: "host", name, score: 0 }];
+          c.on("message", (t, p) => {
+            let d;
+            try {
+              d = JSON.parse(p.toString());
+            } catch (e) {
+              return;
+            }
+            mpHostMsg(d);
+          });
+          mpRender();
+        } finally {
+          MP.busy = false;
+        }
+      }
+      function mpHostMsg(d) {
+        if (!d || typeof d !== "object") return;
+        if (d.t === "join") {
+          const id = String(d.id || "").slice(0, 24);
+          if (!id) return;
+          if (MP.players.some((p) => p.id === id)) {
+            mpLobby();
+            return;
+          }
+          if (MP.phase !== "lobby" || MP.players.length >= 4) {
+            mpPub(MP.base + "/p/" + id, { t: "full" });
+            return;
+          }
+          MP.players.push({ id, name: String(d.name || "Player").slice(0, 16), score: 0 });
+          mpLobby();
+        }
+        if (d.t === "ans") mpAns(String(d.id), d.i, d.val);
+        if (d.t === "left") mpDrop(String(d.id));
+      }
+      function mpDrop(id) {
+        if (!MP.players.some((p) => p.id === id)) return;
+        MP.players = MP.players.filter((p) => p.id !== id);
+        if (MP.phase === "lobby") mpLobby();
+        else if (MP.open) mpCheck();
+      }
+      function mpStart() {
+        if (!MP.host || MP.players.length < 2) return;
+        MP.deck = mpDeck(MP.mode);
+        if (MP.deck.length < 2) return;
+        MP.players.forEach((p) => (p.score = 0));
+        MP.i = -1;
+        mpNextQ();
+      }
+      function mpNextQ() {
+        MP.i++;
+        if (MP.i >= MP.deck.length) {
+          MP.open = false;
+          return mpBC({ t: "end", players: MP.players });
+        }
+        const Q = MP.deck[MP.i];
+        MP.ans = {};
+        MP.t0 = Date.now();
+        MP.dur = 15;
+        MP.open = true;
+        mpBC({
+          t: "q",
+          i: MP.i,
+          total: MP.deck.length,
+          mode: MP.mode,
+          q: Q.q,
+          opts: Q.opts,
+          scr: Q.scr,
+          dur: 15,
+        });
+        (MP.botT || []).forEach(clearTimeout);
+        MP.botT = [];
+        if (MP.solo)
+          MP.players
+            .filter((p) => p.bot)
+            .forEach((b) => {
+              const sk = {
+                  easy: [0.45, 6e3, 13e3],
+                  med: [0.7, 3500, 9e3],
+                  hard: [0.9, 1800, 5500],
+                }[MP.lv] || [0.7, 3500, 9e3],
+                i = MP.i,
+                delay = sk[1] + Math.random() * (sk[2] - sk[1]),
+                ok = Math.random() < sk[0],
+                wr = Q.opts ? Q.opts.map((_, k) => k).filter((k) => k !== Q.correct) : [];
+              MP.botT.push(
+                setTimeout(
+                  () =>
+                    mpAns(
+                      b.id,
+                      i,
+                      MP.mode === "scr"
+                        ? ok
+                          ? Q.ans
+                          : "???"
+                        : ok
+                          ? Q.correct
+                          : wr[(Math.random() * wr.length) | 0],
+                    ),
+                  delay,
+                ),
+              );
+            });
+        clearTimeout(mpTimer);
+        mpTimer = setTimeout(mpClose, 15500);
+      }
+      const mpCheck = () => {
+        if (MP.players.every((p) => MP.ans[p.id])) mpClose();
+      };
+      function mpAns(id, i, val) {
+        if (!MP.host || !MP.open || i !== MP.i || MP.ans[id]) return;
+        MP.ans[id] = { val, dt: Date.now() - MP.t0 };
+        const Q = MP.deck[MP.i],
+          good = MP.mode === "scr" ? norm(val) === norm(Q.ans) : val === Q.correct;
+        if (id === "host") mpMsg({ t: "fb", i, ok: good });
+        else if (MP.client && !String(id).startsWith("bot"))
+          mpPub(MP.base + "/p/" + id, { t: "fb", i, ok: good });
+        mpCheck();
+      }
+      function mpClose() {
+        if (!MP.open) return;
+        MP.open = false;
+        clearTimeout(mpTimer);
+        const Q = MP.deck[MP.i],
+          pts = {},
+          ok = {};
+        MP.players.forEach((p) => {
+          const a = MP.ans[p.id],
+            good = a && (MP.mode === "scr" ? norm(a.val) === norm(Q.ans) : a.val === Q.correct);
+          ok[p.id] = !!good;
+          pts[p.id] = good ? 50 + Math.round(50 * Math.max(0, 1 - a.dt / (MP.dur * 1000))) : 0;
+          p.score += pts[p.id];
+        });
+        mpBC({ t: "res", i: MP.i, ans: Q.ansText, pts, ok, players: MP.players });
+        mpNext = setTimeout(mpNextQ, 3200);
+      }
+      async function mpJoin() {
+        if (MP.busy) return;
+        const name = ($("#mpn").value.trim() || "Player").slice(0, 16),
+          code = ($("#mpc").value || "").trim().toUpperCase();
+        S.pname = name;
+        save();
+        if (code.length < 4) {
+          MP.err = "Enter the game code first.";
+          return mpRender();
+        }
+        MP.busy = true;
+        try {
+          MP.err = "Contacting the multiplayer service…";
+          mpRender();
+          try {
+            await loadMqtt();
+          } catch (e) {
+            MP.err = e.message;
+            return mpRender();
+          }
+          const id = "g" + Math.random().toString(36).slice(2, 8),
+            base = "studyhub-v1/" + code;
+          let reached = 0,
+            joined = false;
+          for (let k = 0; k < BROKERS.length && !joined; k++) {
+            MP.err = "Looking for game " + code + " (" + (k + 1) + "/" + BROKERS.length + ")…";
+            mpRender();
+            let c;
+            try {
+              c = await mqttOpen(BROKERS[k], {
+                will: {
+                  topic: base + "/host",
+                  payload: JSON.stringify({ t: "left", id }),
+                  qos: 0,
+                  retain: false,
+                },
+              });
+            } catch (e) {
+              continue;
+            }
+            reached++;
+            c.on("error", () => {});
+            const got = await new Promise((res) => {
+              let fin = false;
+              const done = (v) => {
+                if (!fin) {
+                  fin = true;
+                  res(v);
+                }
+              };
+              c.on("message", (t, p) => {
+                let d;
+                try {
+                  d = JSON.parse(p.toString());
+                } catch (e) {
+                  return;
+                }
+                if (d.t === "full") return done("full");
+                if (d.t === "lobby" && (d.players || []).some((x) => x.id === id)) return done(d);
+              });
+              c.subscribe([base + "/all", base + "/p/" + id], { qos: 0 }, () =>
+                c.publish(base + "/host", JSON.stringify({ t: "join", id, name })),
+              );
+              setTimeout(() => done(null), 5500);
+            });
+            if (got && got !== "full") {
+              joined = true;
+              MP.client = c;
+              MP.base = base;
+              MP.me = id;
+              MP.host = false;
+              MP.solo = false;
+              MP.code = code;
+              MP.phase = "idle";
+              MP.err = "";
+              mpMsg(got);
+              c.removeAllListeners("message");
+              c.on("message", (t, p) => {
+                let d;
+                try {
+                  d = JSON.parse(p.toString());
+                } catch (e) {
+                  return;
+                }
+                if (d.t === "hostleft") {
+                  if (MP.phase !== "end") {
+                    mpReset(false);
+                    MP.err = "The host left the game.";
+                    mpRender();
+                  }
+                  return;
+                }
+                mpMsg(d);
+              });
+            } else {
+              try {
+                c.end(true);
+              } catch (e) {}
+              if (got === "full") {
+                MP.err = "That game is full or already started.";
+                return mpRender();
+              }
+            }
+          }
+          if (!joined) {
+            MP.err = reached
+              ? "No game found with that code. Check the code, and make sure the host is still waiting on the lobby screen."
+              : "Could not reach the free multiplayer service. It may be down, or blocked on this network. Try again in a minute, or play against bots.";
+            mpRender();
+          }
+        } finally {
+          MP.busy = false;
+        }
+      }
+      function mpBots() {
+        const mode = ($("#mpm") || {}).value || "quiz",
+          n = +($("#mpb") || {}).value || 2,
+          lv = ($("#mpd") || {}).value || "med",
+          name = ($("#mpn").value.trim() || "You").slice(0, 16);
+        S.pname = name;
+        save();
+        if (mpDeck(mode).length < 2) {
+          MP.err = needMsg(mode);
+          return mpRender();
+        }
+        mpReset(false);
+        MP.mode = mode;
+        MP.host = true;
+        MP.me = "host";
+        MP.solo = true;
+        MP.lv = lv;
+        MP.setName = gcards().name;
+        MP.err = "";
+        MP.players = [
+          { id: "host", name, score: 0 },
+          ...["Ada", "Bolt", "Nova"]
+            .slice(0, n)
+            .map((b, i) => ({ id: "bot" + i, name: b + " 🤖", score: 0, bot: true })),
+        ];
+        MP.phase = "lobby";
+        mpStart();
+      }
+      function mpSubmit(val) {
+        const q = MP.q;
+        if (!q || MP.myAns != null || MP.phase !== "q") return;
+        MP.myAns = val;
+        if (MP.host) mpAns("host", q.i, val);
+        else mpPub(MP.base + "/host", { t: "ans", id: MP.me, i: q.i, val });
+        mpRender();
+      }
+      function mpMsg(m) {
+        if (!m || !m.t) return;
+        if (m.t === "lobby") {
+          if (["idle", "lobby", "end"].includes(MP.phase)) {
+            if (MP.phase === "end") MP.xp = false;
+            MP.phase = "lobby";
+          }
+          MP.players = m.players;
+          MP.mode = m.mode;
+          MP.setName = m.setName;
+        }
+        if (m.t === "q") {
+          MP.phase = "q";
+          MP.q = m;
+          MP.myAns = null;
+          MP.fb = null;
+          MP.res = null;
+          MP.endAt = Date.now() + m.dur * 1000;
+          clearInterval(mpTick);
+          mpTick = setInterval(() => {
+            const e = $("#mpbar");
+            if (e)
+              e.style.width = Math.max(0, (MP.endAt - Date.now()) / (m.dur * 1000)) * 100 + "%";
+          }, 200);
+        }
+        if (m.t === "fb" && MP.q && m.i === MP.q.i) {
+          MP.fb = m.ok;
+          sfx(m.ok);
+        }
+        if (m.t === "res") {
+          MP.phase = "r";
+          MP.res = m;
+          MP.players = m.players;
+          clearInterval(mpTick);
+        }
+        if (m.t === "end") {
+          MP.phase = "end";
+          MP.players = m.players;
+          clearInterval(mpTick);
+          if (!MP.xp) {
+            MP.xp = true;
+            const me = MP.players.find((p) => p.id === MP.me),
+              top = Math.max(...MP.players.map((p) => p.score)),
+              won = !!(me && me.score === top && top > 0 && MP.players.length > 1);
+            MP.xpGain = 10 + (won ? 15 : 0);
+            addXP(MP.xpGain, "Game finished");
+            if (MP.solo) {
+              stat("games");
+              if (won) stat("botwins");
+            } else {
+              stat("mp");
+              if (won) stat("mpwins");
+            }
+          }
+        }
+        mpRender();
+      }
+      function mpRender() {
+        const el = $("#mp");
+        if (!el) return;
+        const P = MP.players,
+          sb = () =>
+            `<div class="row">${[...P]
+              .sort((a, b) => b.score - a.score)
+              .map(
+                (p) =>
+                  `<span class="chip" style="--c:${p.id === MP.me ? "#16a34a" : "#6b7280"}">${esc(p.name)}: ${p.score}</span>`,
+              )
+              .join("")}</div>`,
+          leave = '<button class="btn" data-mp="leave">Leave</button>',
+          mname = MP.mode === "scr" ? "Scramble race" : "Quiz duel";
+        if (MP.phase === "idle") {
+          el.innerHTML = `<div class="row"><input id="mpn" placeholder="Your name" value="${esc(S.pname || "")}" style="width:140px"><select id="mpm"><option value="quiz">Quiz duel</option><option value="scr">Scramble race</option></select><button class="btn pri" data-mp="host">Host a game</button></div><div class="row"><input id="mpc" placeholder="Game code" style="width:140px;text-transform:uppercase" autocomplete="off"><button class="btn pri" data-mp="join">Join a game</button></div><div class="row"><select id="mpd"><option value="easy">Easy bots</option><option value="med" selected>Medium bots</option><option value="hard">Hard bots</option></select><select id="mpb"><option value="1">1 bot</option><option value="2" selected>2 bots</option><option value="3">3 bots</option></select><button class="btn pri" data-mp="bots">🤖 Play vs bots</button></div><p class="mut">${esc(MP.err || "")}</p><p class="mut">Online games use a free public relay, so they work on most networks. The host stays on the lobby screen until friends join. Questions pass through the relay, so don’t host with private cards. Bots need no internet at all. The game type above applies to both.</p>`;
+          return;
+        }
+        if (MP.phase === "lobby") {
+          el.innerHTML = `<p>Game code: <b style="font-size:2em;letter-spacing:.15em">${esc(MP.code)}</b></p><p class="mut">${mname} · set: ${esc(MP.setName || "")}</p><div class="row">${P.map((p) => `<span class="chip" style="--c:${p.id === MP.me ? "#16a34a" : "#6b7280"}">${esc(p.name)}</span>`).join("")}</div><div class="row">${MP.host ? `<button class="btn pri" data-mp="start" ${P.length < 2 ? "disabled" : ""}>Start game</button>` : ""}${leave}</div><p class="mut">${MP.host ? (P.length < 2 ? "Share the code with a friend. You need at least 2 players." : "Ready when you are.") : "Waiting for the host to start…"}</p>`;
+          return;
+        }
+        if (MP.phase === "q") {
+          const q = MP.q;
+          el.innerHTML =
+            `<div class="row"><b>Question ${q.i + 1}/${q.total}</b><span class="mut">${MP.mode === "scr" ? "Unscramble it. Faster is worth more." : "Pick the answer. Faster is worth more."}</span></div><div class="bar"><i id="mpbar" style="width:100%"></i></div><div class="card"><b>${inl(q.q)}</b>${MP.mode === "scr" ? `<p style="font-size:1.5em;letter-spacing:.15em;margin:8px 0"><b>${esc(q.scr)}</b></p>` : ""}</div>` +
+            (MP.myAns != null
+              ? (MP.mode === "scr"
+                  ? `<p>Your answer: <b>${esc(MP.myAns)}</b></p>`
+                  : q.opts
+                      .map(
+                        (o, i) =>
+                          `<button class="btn opt ${i === MP.myAns ? (MP.fb === true ? "good" : MP.fb === false ? "bad" : "") : ""}" disabled>${inl(o)}</button>`,
+                      )
+                      .join("")) +
+                (MP.fb === true
+                  ? '<div class="fb ok">✅ Correct!</div>'
+                  : MP.fb === false
+                    ? '<div class="fb no">❌ Not quite</div>'
+                    : '<p class="mut">Checking…</p>') +
+                '<p class="mut">Waiting for the others…</p>'
+              : MP.mode === "scr"
+                ? '<div class="row"><input id="mpa" class="grow" autocomplete="off" placeholder="Type your answer"><button class="btn pri" data-mp="send">Submit</button></div>'
+                : q.opts
+                    .map((o, i) => `<button class="btn opt" data-mpo="${i}">${inl(o)}</button>`)
+                    .join("")) +
+            sb();
+          const a = $("#mpa");
+          if (a) a.focus();
+          return;
+        }
+        if (MP.phase === "r") {
+          const r = MP.res;
+          el.innerHTML = `<div class="card"><p class="mut">Correct answer</p><b>${inl(r.ans)}</b></div>${P.map((p) => `<div class="row"><span>${r.ok[p.id] ? "✅" : "❌"} ${esc(p.name)}</span><b>${r.pts[p.id] ? "+" + r.pts[p.id] : ""}</b></div>`).join("")}${sb()}<p class="mut">Next question coming up…</p>`;
+          return;
+        }
+        if (MP.phase === "end") {
+          const R = [...P].sort((a, b) => b.score - a.score);
+          el.innerHTML = `<div class="card"><h2>🏆 ${esc(R[0].name)} wins!</h2>${R.map((p, i) => `<div class="row"><span>${["🥇", "🥈", "🥉", "4️⃣"][i]} ${esc(p.name)}</span><b>${p.score}</b></div>`).join("")}<p><b>⭐ +${MP.xpGain || 10} XP earned!</b></p></div><div class="row">${MP.host ? '<button class="btn pri" data-mp="again">Play again</button>' : ""}${leave}</div>`;
+        }
+      }
+      $("#v-games").addEventListener("click", (e) => {
+        const d = e.target.dataset;
+        if (d.mp === "host") mpHost(($("#mpm") || {}).value || "quiz");
+        if (d.mp === "join") mpJoin();
+        if (d.mp === "start") mpStart();
+        if (d.mp === "bots") mpBots();
+        if (d.mp === "leave") {
+          mpReset();
+          mpRender();
+        }
+        if (d.mp === "again" && MP.host) {
+          MP.players.forEach((p) => (p.score = 0));
+          MP.xp = false;
+          if (MP.solo) mpStart();
+          else {
+            MP.phase = "lobby";
+            mpLobby();
+          }
+        }
+        if (d.mp === "send") {
+          const a = $("#mpa");
+          if (a && a.value.trim()) mpSubmit(a.value);
+        }
+        if (d.mpo !== undefined) mpSubmit(+d.mpo);
+      });
+      $("#v-games").addEventListener("keydown", (e) => {
+        if (e.target.id === "mpa" && e.key === "Enter" && e.target.value.trim())
+          mpSubmit(e.target.value);
+      });
+      function sfx(ok) {
+        if (!S.sound) return;
+        try {
+          AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+          const o = AC.createOscillator(),
+            g = AC.createGain();
+          o.type = ok ? "sine" : "sawtooth";
+          o.frequency.value = ok ? 880 : 160;
+          o.connect(g);
+          g.connect(AC.destination);
+          const t = AC.currentTime;
+          g.gain.setValueAtTime(0.18, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+          o.start(t);
+          o.stop(t + 0.27);
+        } catch (e) {}
+      }
+      /* ============================================================
+         ACHIEVEMENTS
+         ============================================================ */
+      const st = (k) => (S.stats || {})[k] || 0,
+        lvl = () => Math.floor((S.xp || 0) / 100) + 1,
+        maxNote = () => Math.max(0, ...(S.notebooks || []).map((n) => wc(n.body || "")));
+      function stat(k, n) {
+        S.stats = S.stats || {};
+        S.stats[k] = (S.stats[k] || 0) + (n || 1);
+        save();
+      }
+      const ACH = [
+        {
+          id: "first_task",
+          i: "✅",
+          n: "First Steps",
+          d: "Complete your first task",
+          x: 10,
+          p: () => [st("tasks"), 1],
+        },
+        {
+          id: "tasks25",
+          i: "🏅",
+          n: "Task Master",
+          d: "Complete 25 tasks",
+          x: 30,
+          p: () => [st("tasks"), 25],
+        },
+        {
+          id: "class1",
+          i: "🗓",
+          n: "Getting Organized",
+          d: "Add a class",
+          x: 10,
+          p: () => [(S.classes || []).length, 1],
+        },
+        {
+          id: "import",
+          i: "🪄",
+          n: "Agenda Whiz",
+          d: "Import homework from an agenda",
+          x: 20,
+          p: () => [st("imports"), 1],
+        },
+        {
+          id: "focus1",
+          i: "🎯",
+          n: "In the Zone",
+          d: "Finish a focus session",
+          x: 10,
+          p: () => [st("focus"), 1],
+        },
+        {
+          id: "focus10",
+          i: "🧘",
+          n: "Deep Focus",
+          d: "Finish 10 focus sessions",
+          x: 30,
+          p: () => [st("focus"), 10],
+        },
+        {
+          id: "cards1",
+          i: "🃏",
+          n: "Card Maker",
+          d: "Create a flashcard set",
+          x: 10,
+          p: () => [(S.sets || []).length, 1],
+        },
+        {
+          id: "cards5",
+          i: "📚",
+          n: "Card Collector",
+          d: "Have 5 flashcard sets",
+          x: 25,
+          p: () => [(S.sets || []).length, 5],
+        },
+        {
+          id: "combine",
+          i: "🧩",
+          n: "Merge Master",
+          d: "Combine flashcard sets",
+          x: 15,
+          p: () => [st("combined"), 1],
+        },
+        {
+          id: "chat10",
+          i: "💬",
+          n: "Curious Mind",
+          d: "Send 10 messages to the AI tutor",
+          x: 15,
+          p: () => [st("chat"), 10],
+        },
+        {
+          id: "perfect",
+          i: "💯",
+          n: "Perfect Score",
+          d: "Get every question right on a quiz",
+          x: 25,
+          p: () => [st("perfect"), 1],
+        },
+        {
+          id: "note1",
+          i: "📓",
+          n: "Notebook Keeper",
+          d: "Create a notebook",
+          x: 10,
+          p: () => [(S.notebooks || []).length, 1],
+        },
+        {
+          id: "note200",
+          i: "✍",
+          n: "Wordsmith",
+          d: "Write a note with 200+ words",
+          x: 20,
+          p: () => [maxNote(), 200],
+        },
+        {
+          id: "article",
+          i: "📰",
+          n: "Clear Reader",
+          d: "Make a distraction-free article",
+          x: 15,
+          p: () => [(S.articles || []).length, 1],
+        },
+        {
+          id: "profile",
+          i: "🧠",
+          n: "Made for Me",
+          d: "Try a focus profile",
+          x: 10,
+          p: () => [st("profile"), 1],
+        },
+        {
+          id: "theme",
+          i: "🎨",
+          n: "Stylist",
+          d: "Change your theme or accent color",
+          x: 10,
+          p: () => [S.theme !== "regular" || S.accent ? 1 : 0, 1],
+        },
+        {
+          id: "game1",
+          i: "🎮",
+          n: "Game On",
+          d: "Finish a game",
+          x: 10,
+          p: () => [st("games"), 1],
+        },
+        {
+          id: "match",
+          i: "🧲",
+          n: "Sharp Eye",
+          d: "Finish Match up in 8 moves or fewer",
+          x: 20,
+          p: () => [S.best && S.best.match && S.best.match <= 8 ? 1 : 0, 1],
+        },
+        {
+          id: "blitz10",
+          i: "⚡",
+          n: "Speedster",
+          d: "Score 10 or more in the 60-second blitz",
+          x: 25,
+          p: () => [(S.best && S.best.blitz) || 0, 10],
+        },
+        {
+          id: "scr6",
+          i: "🔤",
+          n: "Unscrambler",
+          d: "Score 6 or more in Word scramble",
+          x: 20,
+          p: () => [(S.best && S.best.scr) || 0, 6],
+        },
+        {
+          id: "bot",
+          i: "🤖",
+          n: "Bot Buster",
+          d: "Beat the bots",
+          x: 20,
+          p: () => [st("botwins"), 1],
+        },
+        {
+          id: "online",
+          i: "🌐",
+          n: "Friendly Rival",
+          d: "Finish an online game",
+          x: 20,
+          p: () => [st("mp"), 1],
+        },
+        {
+          id: "champ",
+          i: "🏆",
+          n: "Champion",
+          d: "Win an online game",
+          x: 30,
+          p: () => [st("mpwins"), 1],
+        },
+        { id: "lv5", i: "⭐", n: "Rising Star", d: "Reach level 5", x: 25, p: () => [lvl(), 5] },
+        { id: "lv10", i: "🌟", n: "Scholar", d: "Reach level 10", x: 50, p: () => [lvl(), 10] },
+        {
+          id: "streak3",
+          i: "🔥",
+          n: "On a Roll",
+          d: "Use Study Hub 3 days in a row",
+          x: 20,
+          p: () => [(S.streak || {}).n || 0, 3],
+        },
+        {
+          id: "streak7",
+          i: "📅",
+          n: "Week Warrior",
+          d: "Use Study Hub 7 days in a row",
+          x: 40,
+          p: () => [(S.streak || {}).n || 0, 7],
+        },
+        {
+          id: "tour",
+          i: "🧭",
+          n: "Explorer",
+          d: "Finish the walkthrough",
+          x: 10,
+          p: () => [st("tutorial"), 1],
+        },
+      ];
+      function streakTick() {
+        const t = new Date().toLocaleDateString("en-CA"),
+          s = S.streak || (S.streak = { n: 0, last: "" });
+        if (s.last === t) return;
+        const y = new Date(Date.now() - 864e5).toLocaleDateString("en-CA");
+        s.n = s.last === y ? s.n + 1 : 1;
+        s.last = t;
+        persist();
+      }
+      let ACHBUSY = false;
+      function checkAch() {
+        if (ACHBUSY) return;
+        ACHBUSY = true;
+        try {
+          const A = S.ach || (S.ach = {}),
+            fresh = [];
+          ACH.forEach((a) => {
+            if (!A[a.id]) {
+              const [c, t] = a.p();
+              if (c >= t) {
+                A[a.id] = Date.now();
+                fresh.push(a);
+              }
+            }
+          });
+          if (fresh.length) {
+            fresh.forEach((a) => {
+              S.xp = (S.xp || 0) + a.x;
+            });
+            persist();
+            xpUI();
+            fresh.forEach((a, k) => setTimeout(() => achToast(a), k * 2900));
+            if (tab === "ach") rAch();
+          }
+        } catch (e) {
+        } finally {
+          ACHBUSY = false;
+        }
+      }
+      function achToast(a) {
+        const t = document.createElement("div");
+        t.className = "xpt ach";
+        t.innerHTML =
+          "🏆 Achievement unlocked: " + a.i + " <b>" + esc(a.n) + "</b> · +" + a.x + " XP";
+        document.body.append(t);
+        setTimeout(() => t.remove(), 3200);
+      }
+      function rAch() {
+        const A = S.ach || {},
+          done = ACH.filter((a) => A[a.id]).length;
+        $("#v-ach").innerHTML =
+          `<div class="card"><div class="row"><h2 style="margin:0">🏆 Achievements</h2><span class="mut" style="margin-left:auto">${done}/${ACH.length} unlocked</span></div><div class="bar"><i style="width:${Math.round((done / ACH.length) * 100)}%"></i></div><p class="mut">Each achievement gives bonus XP. Keep using the app to unlock them all.</p></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(220px,90vw),1fr))">${ACH.map(
+            (a) => {
+              const u = A[a.id],
+                [c, t] = a.p();
+              return `<div class="card" style="margin:0;${u ? "border-color:#d4a017" : "opacity:.8"}"><div class="row" style="margin:0;flex-wrap:nowrap"><span style="font-size:28px">${u ? a.i : "🔒"}</span><div class="grow"><b>${esc(a.n)}</b><div class="mut">${esc(a.d)}</div></div></div>${u ? `<div class="mut" style="margin-top:6px">Unlocked ${new Date(u).toLocaleDateString()} · +${a.x} XP</div>` : `<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100, Math.round((c / t) * 100))}%"></i></div><div class="mut">${Math.min(c, t)}/${t} · +${a.x} XP</div>`}</div>`;
+            },
+          ).join("")}</div>`;
+      }
+      /* ============================================================
+         WALKTHROUGH
+         ============================================================ */
+      const TUT = [
+        {
+          t: "Welcome to Study Hub 👋",
+          tab: null,
+          b: [
+            "Everything for school in one place: homework, notes, flashcards, an AI tutor, games and more.",
+            "This short tour explains each section. Skip it any time, and replay it later from ⚙ Settings or the ? button at the top.",
+          ],
+        },
+        {
+          t: "✅ To-Do",
+          tab: "todo",
+          b: [
+            "All your homework from every class in one list, sorted by due date and color-coded by class.",
+            "Alarms give you a banner, a sound and a notification before something is due. Set the lead time on the 🔔 Alerts tab.",
+            "Items that are overdue or more than a week away are stored away, and appear 7 days before they are due.",
+          ],
+        },
+        {
+          t: "🗓 Classes",
+          tab: "classes",
+          b: [
+            "Add each class and pick its color.",
+            "Paste an agenda link, or the agenda text, and click Extract. The AI finds the homework and adds it to your To-Do list, and shows you what it found.",
+            "Sync all agenda links refreshes every class at once. Public Google Docs links work. Pages behind a login need the text pasted.",
+          ],
+        },
+        {
+          t: "⏱ Timer",
+          tab: "timer",
+          b: [
+            "A focus timer with short and long breaks. Change the lengths any time.",
+            "Finishing a focus session earns XP and plays an alert.",
+          ],
+        },
+        {
+          t: "🤖 AI Tutor",
+          tab: "ai",
+          b: [
+            "Chat naturally: ask questions, paste notes, or say “make flashcards on photosynthesis” or “quiz me”.",
+            "Say “more” or “longer” for fuller answers. Your chat is saved, and New chat starts fresh.",
+            "The quick buttons make flashcards, quizzes, summaries, simple explanations and study plans.",
+          ],
+        },
+        {
+          t: "📓 Notebook",
+          tab: "notes",
+          b: [
+            "Create notebooks for any subject, tag them with a class, and format with the toolbar. They save automatically.",
+            "The notes assistant can clean up, summarize, expand, fix grammar and find key terms. Select text to work on just that part.",
+            "Pick a flashcard set to turn it into notes, or insert its cards into your note.",
+          ],
+        },
+        {
+          t: "🗂 Cards",
+          tab: "cards",
+          b: [
+            "Every flashcard set the AI makes is saved here. Edit cards, add new ones, or study them.",
+            "Tick several sets to combine them into one, with optional duplicate removal.",
+          ],
+        },
+        {
+          t: "🧠 Focus",
+          tab: "focus",
+          b: [
+            "Profiles for ADHD, dyslexia, low vision and calm/sensory needs change fonts, spacing and colors across the whole app.",
+            "The accessible reader turns a link into a clean, easy-to-read article, or keeps the original text and only removes clutter. It reads aloud, shows one part at a time, and has its own AI helper.",
+          ],
+        },
+        {
+          t: "🎮 Games",
+          tab: "games",
+          b: [
+            "Review games use your flashcard sets: Match up, 60-second blitz and Word scramble. Right and wrong answers show instantly.",
+            "Play online with friends using a short game code, or play against bots anytime, even offline.",
+            "There is also a fact of the day and a breathing break.",
+          ],
+        },
+        {
+          t: "⭐ XP and 🏆 Awards",
+          tab: "ach",
+          b: [
+            "Finishing tasks, focus sessions, games and quizzes earns XP and levels you up. Your level is always shown at the top.",
+            "Awards unlock bonus XP for things like study streaks, perfect quizzes and winning games.",
+          ],
+        },
+        {
+          t: "⚙ Settings",
+          tab: "settings",
+          b: [
+            "Choose a theme (Pixel, Cartoon, Neon and more) and an accent color.",
+            "Add your own Gemini or Jina keys if you want, back up or restore your data, and replay this tour whenever you like.",
+          ],
+        },
+        {
+          t: "ℹ️ About",
+          tab: "settings",
+          b: [
+            "This website was made by DevPancake in 2026 using AI.",
+            "Thanks for using Study Hub! You can find this credit any time in ⚙ Settings.",
+          ],
+          link: { h: "https://devpancake.com", l: "Find more of my projects at devpancake.com" },
+        },
+      ];
+      let TI = 0;
+      function tutGo() {
+        const s = TUT[TI];
+        if (s.tab) {
+          tab = s.tab;
+          show();
+          window.scrollTo(0, 0);
+        }
+        tutDraw();
+      }
+      function tutOpen() {
+        TI = 0;
+        $("#tut").classList.remove("hide");
+        tutGo();
+      }
+      function tutClose(done) {
+        $("#tut").classList.add("hide");
+        S.tutDone = true;
+        if (done) {
+          tab = "todo";
+          show();
+          stat("tutorial");
+        } else save();
+      }
+      function tutDraw() {
+        const s = TUT[TI],
+          last = TI === TUT.length - 1;
+        $("#tut").innerHTML =
+          `<div class="tutbox" role="dialog" aria-label="Walkthrough"><div class="mut">Step ${TI + 1} of ${TUT.length}</div><div class="bar" style="margin:6px 0 10px"><i style="width:${Math.round(((TI + 1) / TUT.length) * 100)}%"></i></div><h2>${s.t}</h2><ul>${s.b.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>${s.link ? `<p><a href="${s.link.h}" target="_blank" rel="noopener noreferrer">${esc(s.link.l)}</a></p>` : ""}<div class="row" style="justify-content:space-between;margin-top:12px"><button class="btn" data-tt="skip">${last ? "Close" : "Skip tour"}</button><span><button class="btn" data-tt="back" ${TI ? "" : "disabled"}>← Back</button> <button class="btn pri" data-tt="next">${last ? "Finish ✓" : "Next →"}</button></span></div></div>`;
+      }
+      $("#tut").addEventListener("click", (e) => {
+        const k = e.target.dataset.tt;
+        if (!k) return;
+        if (k === "skip") tutClose(false);
+        if (k === "back" && TI > 0) {
+          TI--;
+          tutGo();
+        }
+        if (k === "next") {
+          if (TI >= TUT.length - 1) tutClose(true);
+          else {
+            TI++;
+            tutGo();
+          }
+        }
+      });
+      document.addEventListener("click", (e) => {
+        if ((e.target.dataset && e.target.dataset.tut) || e.target.id === "hlp") tutOpen();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !$("#tut").classList.contains("hide")) tutClose(false);
+      });
+      /* ============================================================
+         ALERTS SETTINGS
+         ============================================================ */
+      function rSet() {
+        const np = "Notification" in window ? Notification.permission : "unsupported";
+        $("#v-set").innerHTML =
+          `<div class="card"><h2>Due-date alarms</h2><div class="row"><label>Alert me <input id="sl" type="number" min="1" value="${S.lead}" style="width:80px"> minutes before due</label></div>
+ <div class="row"><label><input type="checkbox" id="ss" ${S.sound ? "checked" : ""}> Play sound</label><label><input type="checkbox" id="sn" ${S.notif ? "checked" : ""}> Desktop notification</label></div>
+ <div class="row"><button class="btn pri" id="sp">Enable notifications + sound</button><button class="btn" id="st">Test alarm</button><button class="btn" id="ck">Use my own AI key</button></div>
+ <p class="mut">Notification permission: ${np}. Alarms run while this page is open in a tab, so keep it open (even in the background). Overdue items also trigger one alert.</p></div>
+ <div class="card"><h2>Color code</h2><p class="mut">Pick each class’s color under Classes. Tasks, chips and borders follow it.</p></div>`;
+        $("#sl").onchange = (e) => {
+          S.lead = Math.max(1, +e.target.value || 60);
+          S.tasks.forEach((t) => {
+            t.a1 = 0;
+          });
+          save();
+        };
+        $("#ss").onchange = (e) => {
+          S.sound = e.target.checked;
+          save();
+        };
+        $("#sn").onchange = (e) => {
+          S.notif = e.target.checked;
+          save();
+        };
+        $("#sp").onclick = async () => {
+          try {
+            await Notification.requestPermission();
+          } catch (x) {}
+          beep(1);
+          rSet();
+        };
+        $("#st").onclick = () =>
+          alertUser("Test alarm", "This is what a due-date alert looks like.");
+        $("#ck").onclick = () => {
+          clearKey();
+          getKey(true);
+        };
+      }
+      S.tasks.forEach((t) => {
+        if (t.hold && t.due) {
+          const f = fixYear(t.due);
+          if (f !== t.due) {
+            t.due = f;
+            t.hold = holdFor(f);
+          }
+        }
+      });
+      save();
+      streakTick();
+      applyAcc();
+      xpUI();
+      show();
+      check();
+      checkAch();
+      if (!S.tutDone) setTimeout(tutOpen, 500);
+    </script>
+  </body>
+</html>
