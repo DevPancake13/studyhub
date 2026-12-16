@@ -788,6 +788,56 @@
       try {
         Object.assign(S, JSON.parse(localStorage.getItem("studyhub") || "{}"));
       } catch (e) {}
+      // Old or hand-edited backups can have the right keys with the wrong types.
+      // Normalize the structures used throughout the app before any renderer runs.
+      function normalizeState(raw) {
+        const makeId = () => Math.random().toString(36).slice(2, 9);
+        const base = {
+          classes: [], tasks: [], sets: [], articles: [], notebooks: [], chat: [],
+          stats: {}, best: {}, acc: {},
+        };
+        const out = { ...base, ...(raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {}) };
+        for (const k of ["classes", "tasks", "sets", "articles", "notebooks", "chat"]) {
+          if (!Array.isArray(out[k])) out[k] = [];
+        }
+        for (const k of ["stats", "best", "acc"]) {
+          if (!out[k] || typeof out[k] !== "object" || Array.isArray(out[k])) out[k] = {};
+        }
+        out.classes = out.classes.filter(x => x && typeof x === "object" && !Array.isArray(x)).map(x => ({
+          ...x, id: String(x.id || makeId()), name: String(x.name || "Untitled class"),
+          color: /^#[\da-f]{6}$/i.test(String(x.color || "")) ? x.color : "#6b7280",
+        }));
+        out.tasks = out.tasks.filter(x => x && typeof x === "object" && !Array.isArray(x)).map(x => ({
+          ...x, id: String(x.id || makeId()), title: String(x.title || "Untitled task"),
+          classId: String(x.classId || ""), due: typeof x.due === "string" ? x.due : "",
+          done: !!x.done, hold: ["future", "past"].includes(x.hold) ? x.hold : "",
+        }));
+        out.sets = out.sets.filter(x => x && typeof x === "object" && !Array.isArray(x)).map(x => ({
+          ...x, id: String(x.id || makeId()), name: String(x.name || "Untitled set"),
+          cards: Array.isArray(x.cards) ? x.cards.filter(c => c && typeof c === "object").map(c => ({ ...c, q: String(c.q || ""), a: String(c.a || "") })) : [],
+        }));
+        out.articles = out.articles.filter(x => x && typeof x === "object" && !Array.isArray(x));
+        out.notebooks = out.notebooks.filter(x => x && typeof x === "object" && !Array.isArray(x)).map(x => ({ ...x, body: String(x.body || "") }));
+        out.chat = out.chat.filter(x => x && typeof x === "object" && !Array.isArray(x)).map(x => ({
+          ...x, r: x.r === "u" ? "u" : "a", t: typeof x.t === "string" ? x.t : "",
+          ts: Number.isFinite(+x.ts) && +x.ts > 0 ? +x.ts : Date.now(),
+          btn: x.btn && typeof x.btn === "object" ? x.btn : undefined,
+        }));
+        if (!Number.isFinite(+out.xp) || +out.xp < 0) out.xp = 0; else out.xp = +out.xp;
+        if (!Number.isFinite(+out.lead) || +out.lead < 0) out.lead = 60; else out.lead = +out.lead;
+        if (typeof out.show !== "string") out.show = "all";
+        if (typeof out.gset !== "string") out.gset = "";
+        if (typeof out.accent !== "string" || !/^#[\da-f]{6}$/i.test(out.accent)) out.accent = "";
+        out.acc = { font:"def", fs:15, lh:1.45, ls:0, w:70, tint:"none", rm:false, ruler:false, one:false, step:false, ...out.acc };
+        if (!Number.isFinite(+out.acc.fs)) out.acc.fs = 15; else out.acc.fs = Math.max(12, Math.min(32, +out.acc.fs));
+        if (!Number.isFinite(+out.acc.lh)) out.acc.lh = 1.45; else out.acc.lh = Math.max(1, Math.min(2.5, +out.acc.lh));
+        if (!Number.isFinite(+out.acc.ls)) out.acc.ls = 0; else out.acc.ls = Math.max(0, Math.min(8, +out.acc.ls));
+        if (!Number.isFinite(+out.acc.w)) out.acc.w = 70; else out.acc.w = Math.max(40, Math.min(100, +out.acc.w));
+        if (!/[a-z]/i.test(out.acc.font)) out.acc.font = "def";
+        if (!["none", "cream", "blue", "rose", "green"].includes(out.acc.tint)) out.acc.tint = "none";
+        return out;
+      }
+      S = normalizeState(S);
       const persist = () => {
         try {
           localStorage.setItem("studyhub", JSON.stringify(S));
@@ -1223,46 +1273,64 @@
           return { text: t };
         };
         sm.json = async (input) => {
-          const t = await ask(input, null, false, 0, true);
-          let r = parseJ(t);
-          if (!Array.isArray(r) && r && typeof r === "object") {
-            const v = Object.values(r).find(Array.isArray);
-            if (v) return v;
+          let t = await ask(input, null, false, 0, true);
+          try {
+            return unwrapJSON(parseJ(t));
+          } catch (first) {
+            // ask() caches successful HTTP replies before parsing; evict malformed
+            // structured output so a retry cannot return the same broken text.
+            CACHE.delete("j:" + input);
+            t = await ask(input + "\n\nReturn only valid JSON. Do not add prose or Markdown fences.", null, false, 0, true);
+            try {
+              return unwrapJSON(parseJ(t));
+            } catch (e) {
+              throw new Error("The AI returned a reply that could not be read as JSON after a retry. Please try again.");
+            }
           }
-          return r;
         };
         return sm;
       }
+      function unwrapJSON(value) {
+        if (Array.isArray(value)) return value;
+        if (value && typeof value === "object") {
+          const arr = Object.values(value).find(Array.isArray);
+          if (arr) return arr;
+        }
+        throw new Error("Expected a JSON array.");
+      }
       function parseJ(t) {
-        t = String(t)
-          .replace(/```(?:json)?/gi, "")
-          .trim();
+        t = String(t).replace(/^\uFEFF/, "").trim();
         try {
           return JSON.parse(t);
         } catch (e) {}
-        const a = t.search(/[\[{]/);
-        if (a < 0) throw new Error("The AI reply was not in the expected format. Try again.");
-        const open = t[a],
-          close = open === "[" ? "]" : "}";
-        let d = 0,
-          q = false,
-          es = false;
-        for (let i = a; i < t.length; i++) {
-          const ch = t[i];
-          if (q) {
-            if (es) es = false;
-            else if (ch === "\\") es = true;
-            else if (ch === '"') q = false;
-            continue;
-          }
-          if (ch === '"') q = true;
-          else if (ch === open) d++;
-          else if (ch === close) {
-            d--;
-            if (d === 0) return JSON.parse(t.slice(a, i + 1));
+        const fenced = [...t.matchAll(/```(?:json)?\s*([\s\S]*?)```/gi)].map(x => x[1].trim());
+        const sources = [...fenced, t.replace(/```(?:json)?/gi, "")];
+        for (const source of sources) {
+          for (let a = 0; a < source.length; a++) {
+            if (source[a] !== "[" && source[a] !== "{") continue;
+            const stack = [];
+            let q = false, es = false;
+            for (let i = a; i < source.length; i++) {
+              const ch = source[i];
+              if (q) {
+                if (es) es = false;
+                else if (ch === "\\") es = true;
+                else if (ch === '"') q = false;
+                continue;
+              }
+              if (ch === '"') q = true;
+              else if (ch === "[" || ch === "{") stack.push(ch);
+              else if (ch === "]" || ch === "}") {
+                const expected = ch === "]" ? "[" : "{";
+                if (stack.pop() !== expected) break;
+                if (!stack.length) {
+                  try { return JSON.parse(source.slice(a, i + 1)); } catch (e) { break; }
+                }
+              }
+            }
           }
         }
-        throw new Error("The AI reply was not in the expected format. Try again.");
+        throw new Error("No valid JSON found.");
       }
       function rClasses() {
         $("#v-classes").innerHTML =
@@ -1710,8 +1778,10 @@
                     src,
                 ),
                 cs = (Array.isArray(r) ? r : [])
+                  .filter((x) => x && typeof x === "object" && !Array.isArray(x) && x.q != null && x.a != null)
+                  .map((x) => ({ q: String(x.q).trim().slice(0, 2000), a: String(x.a).trim().slice(0, 4000) }))
                   .filter((x) => x.q && x.a)
-                  .map((x) => ({ q: String(x.q), a: String(x.a) }));
+                  .slice(0, 20);
               if (!cs.length) throw new Error("No flashcards came back. Try rewording.");
               const id = uid();
               (S.sets = S.sets || []).unshift({
@@ -2713,7 +2783,7 @@
           const f = new FileReader();
           f.onload = () => {
             try {
-              Object.assign(S, JSON.parse(f.result));
+              S = normalizeState(JSON.parse(f.result));
               save();
               applyAcc();
               rSettings();
@@ -3773,10 +3843,10 @@
         }
       }
       function mpHostMsg(d) {
-        if (!d || typeof d !== "object") return;
+        if (!d || typeof d !== "object" || Array.isArray(d)) return;
         if (d.t === "join") {
-          const id = String(d.id || "").slice(0, 24);
-          if (!id) return;
+          const id = typeof d.id === "string" ? d.id : "";
+          if (!/^g[a-z0-9]{4,12}$/.test(id) || id === "host") return;
           if (MP.players.some((p) => p.id === id)) {
             mpLobby();
             return;
@@ -3785,11 +3855,13 @@
             mpPub(MP.base + "/p/" + id, { t: "full" });
             return;
           }
-          MP.players.push({ id, name: String(d.name || "Player").slice(0, 16), score: 0 });
+          MP.players.push({ id, name: (typeof d.name === "string" ? d.name : "Player").replace(/[<>\u0000-\u001f]/g, "").trim().slice(0, 16) || "Player", score: 0 });
           mpLobby();
         }
-        if (d.t === "ans") mpAns(String(d.id), d.i, d.val);
-        if (d.t === "left") mpDrop(String(d.id));
+        if (d.t === "ans" && typeof d.id === "string" && Number.isInteger(d.i) &&
+            ((MP.mode === "quiz" && Number.isInteger(d.val) && d.val >= 0 && d.val < 6) ||
+             (MP.mode === "scr" && typeof d.val === "string" && d.val.length <= 200))) mpAns(d.id, d.i, d.val);
+        if (d.t === "left" && typeof d.id === "string") mpDrop(d.id);
       }
       function mpDrop(id) {
         if (!MP.players.some((p) => p.id === id)) return;
@@ -3866,8 +3938,9 @@
         if (MP.players.every((p) => MP.ans[p.id])) mpClose();
       };
       function mpAns(id, i, val) {
-        if (!MP.host || !MP.open || i !== MP.i || MP.ans[id]) return;
-        MP.ans[id] = { val, dt: Date.now() - MP.t0 };
+        if (!MP.host || !MP.open || i !== MP.i || MP.ans[id] || !MP.players.some(p => p.id === id)) return;
+        if (MP.mode === "quiz" ? (!Number.isInteger(val) || val < 0 || val >= MP.deck[MP.i]?.opts?.length) : (typeof val !== "string" || val.length > 200)) return;
+        MP.ans[id] = { val, dt: Math.max(0, Math.min(MP.dur * 1000, Date.now() - MP.t0)) };
         const Q = MP.deck[MP.i],
           good = MP.mode === "scr" ? norm(val) === norm(Q.ans) : val === Q.correct;
         if (id === "host") mpMsg({ t: "fb", i, ok: good });
@@ -3898,7 +3971,7 @@
           code = ($("#mpc").value || "").trim().toUpperCase();
         S.pname = name;
         save();
-        if (code.length < 4) {
+        if (!/^[A-HJ-NP-Z2-9]{5}$/.test(code)) {
           MP.err = "Enter the game code first.";
           return mpRender();
         }
@@ -4043,17 +4116,26 @@
         mpRender();
       }
       function mpMsg(m) {
-        if (!m || !m.t) return;
+        if (!m || typeof m !== "object" || Array.isArray(m) || typeof m.t !== "string") return;
         if (m.t === "lobby") {
+          if (!Array.isArray(m.players) || m.players.length < 1 || m.players.length > 4 || !["quiz", "scr"].includes(m.mode)) return;
+          const seen = new Set();
+          const players = m.players.filter(p => p && typeof p.id === "string" && p.id.length <= 24 && !seen.has(p.id) && seen.add(p.id)).map(p => ({
+            id:p.id, name:(typeof p.name === "string" ? p.name : "Player").slice(0,16), score:Number.isFinite(+p.score) ? Math.max(0,+p.score) : 0,
+          }));
+          if (!players.some(p => p.id === MP.me)) return;
           if (["idle", "lobby", "end"].includes(MP.phase)) {
             if (MP.phase === "end") MP.xp = false;
             MP.phase = "lobby";
           }
-          MP.players = m.players;
+          MP.players = players;
           MP.mode = m.mode;
           MP.setName = m.setName;
         }
         if (m.t === "q") {
+          if (!Number.isInteger(m.i) || !Number.isInteger(m.total) || m.total < 1 || m.total > 8 || m.i < 0 || m.i >= m.total || !["quiz", "scr"].includes(m.mode) || m.mode !== MP.mode || typeof m.q !== "string" || m.q.length > 2000 || !Number.isFinite(+m.dur) || +m.dur < 1 || +m.dur > 30 || !["lobby", "q", "r"].includes(MP.phase)) return;
+          if (m.mode === "quiz" && (!Array.isArray(m.opts) || m.opts.length < 2 || m.opts.length > 6 || m.opts.some(x => typeof x !== "string" || x.length > 500))) return;
+          if (m.mode === "scr" && (typeof m.scr !== "string" || m.scr.length > 200)) return;
           MP.phase = "q";
           MP.q = m;
           MP.myAns = null;
@@ -4072,12 +4154,14 @@
           sfx(m.ok);
         }
         if (m.t === "res") {
+          if (!Array.isArray(m.players) || m.players.length < 1 || m.players.length > 4 || !m.players.every(p => p && typeof p.id === "string" && Number.isFinite(+p.score)) || typeof m.ans !== "string" || m.ans.length > 500 || !["q", "r"].includes(MP.phase)) return;
           MP.phase = "r";
           MP.res = m;
           MP.players = m.players;
           clearInterval(mpTick);
         }
         if (m.t === "end") {
+          if (!Array.isArray(m.players) || m.players.length < 1 || m.players.length > 4 || !m.players.every(p => p && typeof p.id === "string" && Number.isFinite(+p.score)) || !m.players.some(p => p.id === MP.me)) return;
           MP.phase = "end";
           MP.players = m.players;
           clearInterval(mpTick);
@@ -4161,7 +4245,9 @@
         }
       }
       $("#v-games").addEventListener("click", (e) => {
-        const d = e.target.dataset;
+        const button = e.target.closest("button");
+        if (!button || !e.currentTarget.contains(button)) return;
+        const d = button.dataset;
         if (d.mp === "host") mpHost(($("#mpm") || {}).value || "quiz");
         if (d.mp === "join") mpJoin();
         if (d.mp === "start") mpStart();
